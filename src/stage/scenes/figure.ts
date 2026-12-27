@@ -21,7 +21,7 @@ export function create(root: HTMLElement): Scene {
   if (!mark || !hasPuppet(id)) return { puppets: [], update: () => false };
   const puppet = new Puppet(id);
   if (POSES[id]) puppet.turn(POSES[id]);
-  const { top, foot } = extent(puppet);
+  const { top, foot, width: girth } = extent(puppet);
   let age = 0;
 
   /** Stands the figure on its feet: x and y are the middle of the sole. */
@@ -35,7 +35,8 @@ export function create(root: HTMLElement): Scene {
     const passed = 0.5 - sole / frame.height;
     const come = frame.still ? 1 : smooth(0, 1.1, age);
     const show = come * (1 - smooth(0.4, 0.9, passed));
-    stand(m.x, sole, m.h, show, frame.width * 0.18);
+    const tall = Math.min(m.h, (m.w * 1.08 * (foot - top)) / girth);
+    stand(m.x, sole, tall, show, frame.width * 0.18);
     return show;
   }
 

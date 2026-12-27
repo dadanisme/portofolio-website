@@ -1,12 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <style>
-    .bg { fill: oklch(0.44 0.19 24); }
-    .fg { fill: oklch(0.961 0.014 85); }
-    @media (prefers-color-scheme: dark) {
-      .bg { fill: oklch(0.62 0.2 25); }
-      .fg { fill: oklch(0.16 0.012 50); }
-    }
-  </style>
-  <circle class="bg" cx="16" cy="16" r="16"/>
-  <path class="fg" d="M16 8 L25 24 H7 Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path fill="#f2b45a" d="M5 0h54l5 5v54l-5 5H5l-5-5V5z"/>
+  <circle cx="32" cy="27" r="25" fill="#fff0c8"/>
+  <path fill="#1c0b04" d="M32 3c3 12 18 20 18 34 0 8-6 10-6 15l2 9H18l2-9c0-5-6-7-6-15C14 23 29 15 32 3Z"/>
+  <path fill="none" stroke="#fff0c8" stroke-width="2.6" stroke-linecap="round" d="M32 20v32M32 30l-7-6M32 30l7-6M32 40l-10-7M32 40l10-7"/>
 </svg>

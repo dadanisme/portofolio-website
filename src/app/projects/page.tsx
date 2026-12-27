@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { CastList } from "@/components/work/cast-list";
+import { pageMeta } from "@/content/meta";
 import { allWork, clients, headliners, own } from "@/content/work";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Work",
   description: `All ${allWork.length} projects by Ramdan: apps, a game, a Minecraft world and websites for clients.`,
-  alternates: { canonical: "/projects" },
-  openGraph: { title: "Work", url: "/projects" },
-};
+  path: "/projects",
+  share: "projects",
+  alt: "Four shadow puppets in a row: a teacher, a boar, a knight and the tree of life.",
+});
 
 export default function ProjectsPage() {
   return (

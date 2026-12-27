@@ -22,7 +22,7 @@ export function create(root: HTMLElement): Scene {
     ArrowRight: "right",
   };
   const press = (event: KeyboardEvent) => {
-    if (fight.phase !== "play") return;
+    if (fight.phase !== "play" && wanted !== "start") return;
     const down = event.type === "keydown";
     const side = keys[event.key];
     if (side) input[side] = down;

@@ -89,7 +89,6 @@ export class Knight {
     const moved = Math.hypot(tip[0] - this.last[0], tip[1] - this.last[1]);
     const now = dt > 0 ? moved / dt / size : 0;
     this.speed = lerp(this.speed, now, 0.6);
-    this.last = this.tip;
     this.last = tip;
     this.tip = tip;
   }

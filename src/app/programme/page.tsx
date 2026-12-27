@@ -3,21 +3,26 @@ import Link from "next/link";
 import { Still } from "@/components/media/still";
 import { PostList } from "@/components/programme/post-list";
 import { PrintButton } from "@/components/programme/print-button";
+import { JsonLd } from "@/components/seo/json-ld";
 import { education, skills } from "@/content/career";
+import { pageMeta } from "@/content/meta";
+import { profileSchema } from "@/content/schema";
 import { site, troupeSize } from "@/content/site";
 import { headliners } from "@/content/work";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Programme",
   description:
-    "The CV of Muhamad Ramdan, software engineer from Indonesia: posts, projects, education and tools, ready to print.",
-  alternates: { canonical: "/programme" },
-  openGraph: { title: "Programme", url: "/programme" },
-};
+    "The CV of Muhamad Ramdan, software engineer from Indonesia: experience, projects, skills and education, ready to print.",
+  path: "/programme",
+  share: "home",
+  alt: "The name Ramdan as leather letters around the tree of life, on a lamp-lit cloth.",
+});
 
 export default function ProgrammePage() {
   return (
     <article className="programme" data-scene="figure">
+      <JsonLd data={profileSchema} />
       <div className="programme-sheet">
         <header>
           <h1>{site.altName}</h1>

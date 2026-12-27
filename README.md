@@ -1,75 +1,25 @@
-# Muhammad Ramdan - Portfolio Website
+# muhammadramdan.com
 
-Personal portfolio website built with Next.js 16, featuring projects showcase and contact information.
+The portfolio of Muhammad Ramdan, staged as one night of Javanese shadow theatre. You sit in front of a lit cloth and see shadows. Then you walk around it and see who moves them.
 
-## Tech Stack
+- **Puppets** are drawn and carved by Python (`scripts/puppets`), then lit in the browser by a small WebGL2 engine without a 3D library (`src/stage`).
+- **Music** is a gamelan that plays itself with Web Audio (`src/sound`). It is silent until you ask for it.
+- **The kingdom** is built from the real blocks of a Minecraft world.
+- **Without WebGL**, with reduced motion or on paper the site still tells everything.
 
-- **Framework**: Next.js 16 with React 19
-- **Styling**: Tailwind CSS 4 with shadcn/ui components
-- **Content**: MDX with next-mdx-remote for project pages
-- **Fonts**: Instrument Serif (display, italic), Geist Sans (body), Geist Mono (metadata)
-- **Aesthetic**: Editorial archive — warm paper palette, oxblood accent, asymmetric 12-col grid, grain overlay
+Built with Next.js, React, TypeScript and Tailwind CSS, by one person and a troupe of AI agents.
 
-## Getting Started
+## Run it
 
 ```bash
 bun install
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the site.
+`bun run check` runs the type checker, ESLint and Prettier. `DESIGN.md` explains the design, `CLAUDE.md` the code.
 
-## Project Structure
+## Rights
 
-```
-src/
-  app/
-    page.tsx              # Home page
-    projects/
-      page.tsx            # Projects list
-      [slug]/page.tsx     # Project detail with MDX
-    contact/
-      page.tsx            # Contact page
-  components/
-    sections/             # Page sections (hero, experience, etc.)
-    shared/               # Reusable components (navigation, cards)
-    mdx/                  # MDX components (headings, images)
-    ui/                   # shadcn/ui components
-  content/
-    projects/             # Project MDX files
-  lib/
-    constants/            # Navigation and contact constants
-    content.ts            # MDX content fetching
-    toc.ts                # Table of contents extraction
-```
+The code is here to read and learn from. The figures, texts and pictures of the projects belong to their owners. Fonts: Inknut Antiqua and Commissioner, both under the SIL Open Font License.
 
-## Adding Projects
-
-Create a new MDX file in `src/content/projects/`:
-
-```mdx
----
-title: Project Title
-description: Project description
-publishedAt: 2024-01-15
-tags:
-  - React
-  - TypeScript
-featured: true
----
-
-Project content here...
-```
-
-## Scripts
-
-```bash
-bun dev          # Start development server
-bun run build    # Production build
-bun lint         # Run ESLint
-bun format       # Format with Prettier
-```
-
-## License
-
-MIT
+Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.

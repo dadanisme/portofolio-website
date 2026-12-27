@@ -27,7 +27,7 @@ export const KINDS = {
     units: 290,
     speed: 0.75,
     windup: 0.5,
-    rest: 1.2,
+    rest: 1.6,
     flies: true,
   },
   cakil: {

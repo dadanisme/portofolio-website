@@ -1,111 +1,56 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for AI agents and people who work on this repository. Read `DESIGN.md` before any visual change.
 
 ## Commands
 
 ```bash
-bun dev          # Start development server
-bun run build    # Production build
-bun lint         # Run ESLint
-bun lint:fix     # Auto-fix ESLint issues
-bun format       # Format with Prettier
-bun format:check # Check formatting
+bun dev           # development server
+bun run build     # production build
+bun run check     # typecheck, ESLint and Prettier, run this before a commit
+bun run format    # let Prettier fix the formatting
 ```
 
-## Architecture
+`main` deploys to https://www.muhammadramdan.com through Vercel.
 
-This is a Next.js 16 portfolio website using the App Router with MDX support for project content.
+## What this is
 
-### Tech Stack
-
-- **Framework**: Next.js 16 with React 19 and React Compiler
-- **Styling**: Tailwind CSS 4 with shadcn/ui components
-- **Content**: MDX with next-mdx-remote for dynamic project pages
-- **Animation**: Motion library (framer-motion successor); CSS keyframes for page-load reveals
-- **Fonts**: Instrument Serif (display, italic), Geist Sans (body), Geist Mono (metadata). Loaded via `next/font/google` in `app/layout.tsx` as CSS vars `--font-instrument-serif`, `--font-geist-sans`, `--font-geist-mono`.
-
-### Project Structure
+A portfolio staged as a night of Javanese shadow theatre. One WebGL2 canvas (the stage) lies behind ordinary HTML. The HTML is complete without it: text, links and pictures are rendered on the server, and flat pictures stand in for the puppets when the stage cannot draw.
 
 ```
 src/
-  app/
-    page.tsx              # Home page
-    projects/
-      page.tsx            # Projects list
-      [slug]/page.tsx     # Project detail with MDX + TOC
-    contact/
-      page.tsx            # Contact page
-  components/
-    sections/             # Page sections (hero, experience, education, skills)
-    ui/                   # shadcn/ui components
-    shared/               # Reusable components (navigation, cards, TOC)
-    mdx/                  # Custom MDX components (heading, mdx-image)
-  content/
-    projects/             # Project MDX files
-  lib/
-    constants/            # Navigation links, contact info
-    content.ts            # MDX content fetching utilities
-    toc.ts                # Table of contents extraction
-    mdx-config.tsx        # MDX component configuration
-  types/
-    content.ts            # Content type definitions
+  app/            pages, metadata, sitemap, robots
+  components/     HTML, by area (home, work, programme, chrome, media, stage)
+  content/        every text, number and picture list
+  stage/          the theatre, plain TypeScript without React
+  sound/          a gamelan synthesised with Web Audio
+  styles/         one CSS file per part of the page
+public/
+  puppets/        sheets drawn by scripts/puppets
+  stills/         flat pictures of the same figures
+  kingdom/        voxel model of the Minecraft world
+  work/           pictures and clips of the projects
+scripts/puppets/  Python that draws the puppets
 ```
 
-### Routes
+## How the stage works
 
-- `/` - Home page with hero, experience, education, skills (editorial 12-col layout)
-- `/projects` - Projects index, lists entries from `src/content/projects/*.mdx`
-- `/projects/[slug]` - Project detail with MDX + TOC; calls `notFound()` for unknown slugs
-- `/contact` - Editorial contact index with numbered rows
+- `components/stage/stage-host.tsx` loads `stage/director.ts` after the page is readable. The director looks for `data-scene="name"` and starts the module of that name from `stage/scenes`.
+- A scene never owns the layout. It measures HTML boxes marked `data-part="..."` each frame and puts its puppets there. Move a box in CSS and the shadow follows.
+- `data-read` marks text on the cloth. The shader keeps the cloth light behind it, so contrast holds. Every text on the cloth needs it.
+- Coordinates are CSS pixels from the centre of the view, y down. The cloth is at z = 0, the lamp behind it.
+- `scenes/walk.ts` moves the camera around the cloth. Only write to `view` while the camera is really moving, because all near scenes share it.
+- State on `<html>`: `data-stage="on|off"`, `data-motion="still"`. Everything that moves must respect `frame.still`.
+- Events: `stage:wake` (draw at full rate), `stage:sound`, `troupe:call`, `battle:start`, `battle:stop`, `battle:state`.
 
-### Key Patterns
+## Conventions
 
-**Server vs Client Components**:
+- `page.tsx` files are server components. Interactive parts live in their own client component.
+- At most 150 lines per file, kebab-case names, `@/` for `src/`.
+- Colours come from the tokens in `app/globals.css`. Display type never below 24 px.
+- Controls are real buttons and links with a visible focus, and at least 44 px high on touch.
+- Comments explain a reason, not what the next line does.
 
-- `page.tsx` files are ALWAYS Server Components - never add `'use client'`
-- Extract interactive parts to separate client component files
-- Use `'use client'` only when hooks, event handlers, or browser APIs are needed
+## Before you publish
 
-**Styling**:
-
-- Use semantic color tokens: `bg-background`, `text-foreground`, `text-muted-foreground`, `border-border`, `text-accent` (oxblood)
-- OKLCH color system defined in `globals.css` with light/dark mode support (warm paper in light, warm charcoal in dark)
-- No shadows, no border-radius (--radius: 0rem)
-
-**Editorial aesthetic** (defined in `globals.css` `@layer components`):
-
-- `.display-serif` — oversized italic Instrument Serif for hero & section titles
-- `.eyebrow` — mono uppercase 11px with wide tracking, for labels and section markers
-- `.meta` — mono 12px for dates, locations, metadata
-- `.folio` — mono uppercase small caps for page-folio style labels (e.g. "12 entries")
-- `.link-slide` — underline-slide hover effect
-- `.rule` / `.rule-thick` — horizontal keylines
-- Oxblood accent (`--accent-ink`) is reserved for emphasis: name slashes, bullet dashes, hover states, selection
-- Layouts use 12-col asymmetric grids (`grid grid-cols-12 gap-x-6`) with generous vertical rhythm; no cards/boxes — rely on keyline dividers
-- Grain overlay is applied globally via `body::before` SVG noise (do not add per-component)
-- Avoid Roman numerals in UI copy — use plain years
-
-**File Conventions**:
-
-- Max 150 lines per file - split into logical modules
-- File names: kebab-case (`blog-card.tsx`)
-- Component names: PascalCase (`BlogCard`)
-
-**MDX Content**:
-
-- Frontmatter schema: title, description, publishedAt, updatedAt, tags, featured
-- Custom components in `src/lib/mdx-config.tsx`
-- Content utilities in `src/lib/content.ts`
-- TOC extraction in `src/lib/toc.ts`
-
-**Navigation**:
-
-- Sticky top masthead with portfolio marker, center-aligned nav, right-aligned Email/LinkedIn
-- Nav links use `.eyebrow` mono caps; active state shows a 16px rule before the label
-- Contact links (email, LinkedIn) hidden below `md` breakpoint
-- Active state detection using `usePathname()`
-
-### Path Alias
-
-`@/*` maps to `./src/*`
+Typecheck, lint and build must pass. Look at the changed page at 390 and 1440 px, with a keyboard, with reduced motion and without WebGL. The console must stay empty.

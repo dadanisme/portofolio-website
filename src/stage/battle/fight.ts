@@ -21,7 +21,7 @@ export class Fight {
     this.petals = PETALS;
     this.turn = 0;
     this.seconds = 0;
-    this.wait = 0.9;
+    this.wait = 2.2;
     this.foe = null;
     this.knight.enter(arena);
   }
