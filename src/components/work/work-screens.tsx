@@ -13,10 +13,10 @@ export function WorkScreens({ work }: { work: Work }) {
   const phones = work.media.filter(isPhone);
   if (!work.media.length) return null;
   return (
-    <section className="screens" aria-label="Pictures">
+    <section className="gallery" aria-label="Pictures">
       {phones.length > 1 && <Phones folder={folder} names={phones} />}
       {wide.length > 0 && (
-        <ul className="screens-wide">
+        <ul className="gallery-wide">
           {wide.map((name) => (
             <li key={name} className="plate">
               <Picture slug={folder} name={name} sizes={WIDE} />
@@ -35,7 +35,7 @@ export function WorkScreens({ work }: { work: Work }) {
 
 function Phones({ folder, names }: { folder: string; names: string[] }) {
   return (
-    <ul className="screens-phones">
+    <ul className="gallery-phones">
       {names.map((name) => (
         <li key={name} className="screen">
           <Picture slug={folder} name={name} sizes={PHONE} />
