@@ -6,34 +6,48 @@ import { MotionToggle } from "./motion-toggle";
 import { SoundToggle } from "./sound-toggle";
 import { WalkingTree } from "./walking-tree";
 
-const ITEMS = [
-  { href: "/", label: "Show" },
-  { href: "/projects", label: "Work" },
-  { href: "/programme", label: "Programme" },
-  { href: "/#contact", label: "Contact" },
-];
+const toTop = () => window.scrollTo({ top: 0 });
 
 /** The banana trunk at the foot of the screen, where puppets are planted. */
 export function Debog() {
   const path = usePathname();
-  const current = (href: string) =>
-    href === "/" ? path === "/" : path.startsWith(href);
+  const home = path === "/";
+  const mark = (here: boolean) => (here ? "page" : undefined);
 
   return (
     <nav className="debog" aria-label="Main">
-      {path === "/" && <WalkingTree />}
+      {home && <WalkingTree />}
       <div className="debog-row">
         <ul>
-          {ITEMS.map(({ href, label }) => (
-            <li key={href}>
-              <Link
-                href={href}
-                aria-current={current(href) ? "page" : undefined}
-              >
-                {label}
-              </Link>
-            </li>
-          ))}
+          <li>
+            <Link
+              href="/"
+              aria-current={mark(home)}
+              onClick={home ? toTop : undefined}
+            >
+              Show
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/projects"
+              aria-current={mark(path.startsWith("/projects"))}
+            >
+              Work
+            </Link>
+          </li>
+          <li>
+            <Link href="/programme" aria-current={mark(path === "/programme")}>
+              Programme
+            </Link>
+          </li>
+          <li>
+            {home ? (
+              <a href="#contact">Contact</a>
+            ) : (
+              <Link href="/#contact">Contact</Link>
+            )}
+          </li>
         </ul>
         <div className="debog-tools">
           <SoundToggle />
