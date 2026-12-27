@@ -12,6 +12,10 @@ import {
 
 type Layer = "shadow" | "paint";
 
+const HERE: Affine = [1, 0, 0, 1, 0, 0];
+/** Blur that is left even when leather touches the cloth, in CSS pixels. */
+const CONTACT = 0.3;
+
 /** Draws leather either as shadow on the cloth or as the painted object. */
 export class LeatherPass {
   private shadow: Program;
@@ -34,9 +38,7 @@ export class LeatherPass {
     const program = this.program(layer);
     gl.uniform1i(program.at("u_mask"), 0);
     gl.uniform1i(program.at("u_paint"), 1);
-    const ordered =
-      layer === "paint" ? [...puppets].sort((a, b) => a.z - b.z) : puppets;
-    for (const puppet of ordered) {
+    for (const puppet of puppets) {
       if (puppet.hidden || puppet.opacity < 0.01) continue;
       const sheet = this.library.want(puppet.id, painted || layer === "paint");
       if (!sheet.mask || (layer === "paint" && !sheet.paint)) continue;
@@ -45,73 +47,42 @@ export class LeatherPass {
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, sheet.mask.handle);
       if (layer === "shadow")
-        gl.uniform1f(program.at("u_stain"), sheet.paint ? 1 : 0);
+        gl.uniform1f(program.at("u_stain"), painted && sheet.paint ? 1 : 0);
       this.drawParts(program, layer, puppet, lamp);
     }
+  }
+
+  private place(puppet: Puppet, lamp: Lamp): Affine {
+    if (puppet.room) return HERE;
+    const { z } = puppet;
+    return affine(lamp.restX * z, lamp.restY * z, 0, 1 - z);
   }
 
   private drawParts(p: Program, layer: Layer, puppet: Puppet, lamp: Lamp) {
     const { gl } = this;
     const { entry } = puppet;
-    const shrink = 1 - puppet.z;
-    const toBody: Affine = affine(
-      lamp.restX * puppet.z,
-      lamp.restY * puppet.z,
-      0,
-      shrink
-    );
+    const toBody = this.place(puppet, lamp);
     const z = puppet.z * lamp.z;
-    const rod = puppet.x * shrink + lamp.restX * puppet.z;
-    const base = puppet.y * shrink + lamp.restY * puppet.z;
-    gl.uniform4f(
-      p.at("u_pose"),
-      z,
-      Math.cos(puppet.yaw),
-      Math.sin(puppet.yaw),
-      rod
-    );
+    const rod = puppet.x * toBody[0] + toBody[4];
+    const base = puppet.y * toBody[3] + toBody[5];
+    const cos = Math.cos(puppet.yaw);
+    const sin = Math.sin(puppet.yaw);
     gl.uniform2f(p.at("u_lean"), base, puppet.lean);
     if (layer === "shadow") {
       const texels = entry.s / Math.max(puppet.scale, 0.01);
-      gl.uniform4f(p.at("u_soft"), texels, lamp.radius, lamp.z, 0.45);
+      gl.uniform4f(p.at("u_soft"), texels, lamp.radius, lamp.z, CONTACT);
       gl.uniform4f(p.at("u_tint"), 0.075, 0.022, 0.01, puppet.opacity);
-    } else gl.uniform2f(p.at("u_look"), puppet.opacity, 1);
+    } else gl.uniform2f(p.at("u_look"), puppet.opacity, puppet.shade);
 
     puppet.layout().forEach(({ part, model }, i) => {
       const m = compose(toBody, model);
       const { r, o } = entry.parts[part];
-      gl.uniform4f(
-        p.at("u_uv"),
-        r[0] / entry.w,
-        r[1] / entry.h,
-        r[2] / entry.w,
-        r[3] / entry.h
-      );
-      gl.uniform4f(
-        p.at("u_box"),
-        o[0],
-        o[1],
-        r[2] / entry.s,
-        r[3] / entry.s
-      );
-      gl.uniformMatrix3fv(p.at("u_model"), false, [
-        m[0],
-        m[1],
-        0,
-        m[2],
-        m[3],
-        0,
-        m[4],
-        m[5],
-        1,
-      ]);
-      if (i) gl.uniform4f(
-          p.at("u_pose"),
-          z + i * 1.2,
-          Math.cos(puppet.yaw),
-          Math.sin(puppet.yaw),
-          rod
-        );
+      const { w, h, s } = entry;
+      gl.uniform4f(p.at("u_uv"), r[0] / w, r[1] / h, r[2] / w, r[3] / h);
+      gl.uniform4f(p.at("u_box"), o[0], o[1], r[2] / s, r[3] / s);
+      const matrix = [m[0], m[1], 0, m[2], m[3], 0, m[4], m[5], 1];
+      gl.uniformMatrix3fv(p.at("u_model"), false, matrix);
+      gl.uniform4f(p.at("u_pose"), z + i * 1.2, cos, sin, rod);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     });
   }

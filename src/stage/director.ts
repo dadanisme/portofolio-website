@@ -1,24 +1,18 @@
-import { boot, type Booted } from "./boot";
-import type { Scene } from "./types";
-
-type Factory = (root: HTMLElement) => Scene;
-
-/** Every element with data-scene="name" gets the matching scene module. */
-const SCENES: Record<string, () => Promise<{ create: Factory }>> = {
-  overture: () => import("./scenes/overture"),
-};
+import { boot } from "./boot";
+import { SCENES } from "./scenes";
+import type { Stage } from "./stage";
 
 /** Connects the page's sections to the stage, and reconnects after navigation. */
 export class Director {
   private live = new Map<HTMLElement, () => void>();
-  private stage: Booted["stage"];
   private abort = new AbortController();
 
-  private constructor(booted: Booted) {
-    this.stage = booted.stage;
+  private constructor(readonly stage: Stage) {
     const options = { passive: true, signal: this.abort.signal };
     window.addEventListener("scroll", () => this.stage.wake(), options);
     window.addEventListener("resize", () => this.stage.wake(), options);
+    window.addEventListener("keydown", () => this.stage.wake(), options);
+    window.addEventListener("stage:wake", () => this.stage.wake(), options);
     document.addEventListener(
       "visibilitychange",
       () => (document.hidden ? this.stage.stop() : this.stage.start()),
@@ -27,12 +21,8 @@ export class Director {
   }
 
   static open(canvas: HTMLCanvasElement) {
-    const booted = boot(canvas);
-    return booted && new Director(booted);
-  }
-
-  get core() {
-    return this.stage;
+    const stage = boot(canvas);
+    return stage && new Director(stage);
   }
 
   setStill(still: boolean) {
@@ -40,6 +30,7 @@ export class Director {
     this.stage.wake();
   }
 
+  /** Every element with data-scene="name" gets the matching scene module. */
   async scan() {
     const found = new Set(
       document.querySelectorAll<HTMLElement>("[data-scene]")
@@ -49,18 +40,20 @@ export class Director {
         remove();
         this.live.delete(element);
       }
-    await Promise.all(
-      [...found].map(async (element) => {
-        const load = SCENES[element.dataset.scene ?? ""];
-        if (!load || this.live.has(element)) return;
-        this.live.set(element, () => {});
-        const { create } = await load();
-        if (!element.isConnected) return void this.live.delete(element);
-        this.live.set(element, this.stage.add(create(element)));
-        this.stage.wake();
-      })
-    );
+    await Promise.all([...found].map((element) => this.place(element)));
     this.stage.start();
+  }
+
+  private async place(element: HTMLElement) {
+    const load = SCENES[element.dataset.scene ?? ""];
+    if (!load || this.live.has(element)) return;
+    this.live.set(element, () => {});
+    const { create } = await load();
+    if (!element.isConnected) return void this.live.delete(element);
+    const texts = [...element.querySelectorAll("[data-read]")];
+    const scene = create(element, this.stage);
+    this.live.set(element, this.stage.add({ scene, texts }));
+    this.stage.wake();
   }
 
   close() {

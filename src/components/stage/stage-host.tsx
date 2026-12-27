@@ -4,6 +4,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import type { Director } from "@/stage/director";
 
+const announce = (state: "on" | "off") => {
+  document.documentElement.dataset.stage = state;
+  window.dispatchEvent(new Event("stage:change"));
+};
+
 /** Loads the theatre after the page is readable, then keeps it across pages. */
 export function StageHost() {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -19,16 +24,18 @@ export function StageHost() {
         calm.matches || root.dataset.motion === "still"
       );
     const open = async () => {
+      if (root.dataset.stage === "off") return;
       const { Director } = await import("@/stage/director");
       if (cancelled || !canvas.current) return;
       director.current = Director.open(canvas.current);
-      if (!director.current) return;
+      if (!director.current) return announce("off");
       applyStill();
       await director.current.scan();
-      root.dataset.stage = "on";
+      if (!cancelled) announce("on");
     };
-    const idle = window.requestIdleCallback ?? ((fn: () => void) => setTimeout(fn, 200));
-    const handle = idle(() => void open(), { timeout: 1500 });
+    const idle =
+      window.requestIdleCallback ?? ((run: () => void) => setTimeout(run, 200));
+    const handle = idle(() => void open(), { timeout: 1200 });
     calm.addEventListener("change", applyStill);
     window.addEventListener("stage:motion", applyStill);
     return () => {
@@ -38,7 +45,6 @@ export function StageHost() {
       window.removeEventListener("stage:motion", applyStill);
       director.current?.close();
       director.current = null;
-      delete root.dataset.stage;
     };
   }, []);
 

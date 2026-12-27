@@ -1,0 +1,78 @@
+/* Long narrow strips tied by two cords, like a palm-leaf manuscript. */
+.career {
+  position: relative;
+  padding: 5rem var(--gutter);
+  display: grid;
+  gap: 2.5rem;
+}
+.career-words h2 {
+  margin-bottom: 0.3em;
+}
+.career-words .button {
+  margin-top: 1.3rem;
+}
+.career-words p {
+  max-width: 20em;
+}
+.lontar {
+  position: relative;
+  display: grid;
+  gap: 5px;
+}
+.lontar::before,
+.lontar::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -1.4rem;
+  bottom: -1.4rem;
+  width: 3px;
+  background: var(--color-hem);
+}
+.lontar::before {
+  left: 1.35rem;
+}
+.lontar::after {
+  right: 1.35rem;
+}
+.lontar li {
+  --hole: radial-gradient(circle, #6d4a22 0.42rem, transparent 0.46rem);
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) 2fr auto;
+  gap: 0.15rem 1.5rem;
+  align-items: baseline;
+  padding: 0.75rem 3.4rem;
+  background:
+    var(--hole) left 0.9rem center / 0.92rem 0.92rem no-repeat,
+    var(--hole) right 0.9rem center / 0.92rem 0.92rem no-repeat,
+    repeating-linear-gradient(
+      0deg,
+      #ecd3a0 0 5px,
+      #e8cd97 5px 6px
+    );
+  color: var(--color-ink);
+}
+.lontar h3 {
+  font-family: var(--font-text);
+  font-size: 1.15em;
+  font-weight: 700;
+}
+.lontar p + p {
+  margin: 0;
+}
+.lontar-when {
+  white-space: nowrap;
+}
+
+@media (max-width: 1099px) {
+  .lontar li {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 1100px) {
+  .career {
+    grid-template-columns: 22rem 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+}

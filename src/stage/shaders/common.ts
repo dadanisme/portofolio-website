@@ -24,7 +24,7 @@ uniform float u_power;
 float lampAt(vec3 p) {
   vec3 d = u_lamp - p;
   float h = u_lamp.z;
-  return u_power * h * h * h / pow(dot(d, d), 1.5);
+  return u_power * pow(h * h / dot(d, d), 1.8);
 }
 `;
 

@@ -1,0 +1,88 @@
+.row {
+  position: relative;
+  padding: 5rem var(--gutter) 3rem;
+}
+.row-words {
+  max-width: 36rem;
+}
+.row-words h2 {
+  margin-bottom: 0.3em;
+}
+.row-cast {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 0.75rem;
+  margin-top: 2rem;
+}
+.row-cast a {
+  display: grid;
+  gap: 0.2rem;
+  text-align: center;
+}
+.row-mark {
+  height: 11.5rem;
+}
+.row-name {
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.row-line {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.row-cast a:hover .row-name {
+  text-decoration-thickness: 3px;
+}
+.row-cast a:active .row-name {
+  color: var(--color-hem);
+}
+
+@media (min-width: 640px) and (max-width: 1099px) {
+  .row-cast {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .row {
+    min-height: 100svh;
+    display: grid;
+    align-content: space-between;
+    padding-block: 5rem calc(var(--debog) + 1rem);
+  }
+  .row-cast {
+    position: relative;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 0;
+    align-items: start;
+    padding-bottom: 6.5rem;
+  }
+  .row-mark {
+    height: min(43svh, 19vw);
+  }
+  .row-name {
+    padding-inline: 0.3rem;
+    font-size: 1rem;
+  }
+  .row-line {
+    position: absolute;
+    inset: auto 0 0.75rem;
+    margin-inline: auto;
+    max-width: 34rem;
+    font-size: 1.25rem;
+    opacity: 0;
+  }
+  .row-cast a:is(:hover, :focus-visible) .row-line {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 1100px) and (hover: none) {
+  .row-line {
+    display: none;
+  }
+}

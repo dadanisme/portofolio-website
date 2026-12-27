@@ -2,12 +2,20 @@ import { affine, compose, type Affine } from "../math";
 import { atlasEntry, type AtlasEntry } from "./atlas";
 import { bonesFor, type Bone } from "./bones";
 
-type PuppetInit = Partial<
-  Pick<
-    Puppet,
-    "x" | "y" | "z" | "scale" | "flip" | "rotation" | "casts" | "solid"
-  >
->;
+type Settable =
+  | "x"
+  | "y"
+  | "z"
+  | "scale"
+  | "flip"
+  | "rotation"
+  | "casts"
+  | "solid"
+  | "room"
+  | "shade"
+  | "hidden"
+  | "opacity";
+type PuppetInit = Partial<Pick<Puppet, Settable>>;
 
 /**
  * One leather figure. x and y say where its shadow falls while the lamp is at
@@ -33,6 +41,10 @@ export class Puppet {
   casts = true;
   /** Drawn as a painted object when the visitor is behind the screen. */
   solid = true;
+  /** Stands in the room: x, y and scale are its real place, not its shadow's. */
+  room = false;
+  /** Brightness of the painted object. */
+  shade = 1;
 
   constructor(
     readonly id: string,
@@ -62,9 +74,16 @@ export class Puppet {
     return this.bones.find((b) => b.part === part);
   }
 
-  turn(part: string, angle: number) {
-    const bone = this.bone(part);
-    if (bone) bone.angle = angle;
+  /** Angles in degrees, clockwise, as in the drawings. */
+  turn(angles: Record<string, number>) {
+    for (const [part, angle] of Object.entries(angles)) {
+      const bone = this.bone(part);
+      if (bone) bone.angle = (angle * Math.PI) / 180;
+    }
+  }
+
+  show(...parts: string[]) {
+    for (const bone of this.bones) bone.shown = parts.includes(bone.part);
   }
 
   /** Where every visible part sits, back to front. */

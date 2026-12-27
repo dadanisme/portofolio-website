@@ -1,0 +1,120 @@
+.overture {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template: 1fr auto / 1fr;
+  gap: 1rem;
+  padding: 1.75rem var(--gutter) calc(var(--debog) + 1.25rem);
+  --tree: min(75svh, 56vw);
+  --em: min(12.3vw, 26svh);
+}
+.overture-name {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  column-gap: 0.1em;
+  align-items: end;
+  font-size: var(--em);
+  line-height: 1;
+}
+.word {
+  width: max-content;
+  margin-bottom: 0.34em;
+  white-space: nowrap;
+  letter-spacing: 0.0143em;
+  transition: opacity 500ms ease 250ms;
+}
+.word:first-child {
+  justify-self: end;
+}
+[data-stage="on"] .word {
+  opacity: 0;
+}
+.word i {
+  display: inline-block;
+  width: 0;
+  height: 0;
+}
+.tree {
+  height: var(--tree);
+  aspect-ratio: 890 / 1609;
+}
+
+.fruits {
+  grid-area: 1 / 1;
+  align-self: end;
+  justify-self: center;
+  position: relative;
+  height: var(--tree);
+  aspect-ratio: 890 / 1609;
+}
+.fruits li {
+  position: absolute;
+  translate: -50% -50%;
+}
+.fruits a {
+  display: grid;
+  place-items: center;
+  width: max(2.75rem, calc(var(--tree) * 0.07));
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.fruits span {
+  position: absolute;
+  bottom: 100%;
+  width: max-content;
+  padding: 0.2em 0.7em;
+  background: var(--color-ink);
+  color: var(--color-lamp);
+  font-size: 1rem;
+  opacity: 0;
+  pointer-events: none;
+}
+.fruits a:is(:hover, :focus-visible) {
+  background: rgb(163 32 26 / 0.3);
+}
+.fruits a:is(:hover, :focus-visible) span {
+  opacity: 1;
+}
+
+.overture-text {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 2rem;
+}
+.overture-text > p:first-child {
+  max-width: var(--measure);
+}
+.overture-text p + p {
+  margin: 0;
+}
+
+@media (max-width: 759px) {
+  .overture {
+    --tree: min(50svh, 150vw);
+    --em: 18.2vw;
+    padding-top: 1.25rem;
+  }
+  .overture-name {
+    grid-template: auto auto / auto auto;
+    column-gap: 0;
+    justify-content: center;
+    align-content: end;
+  }
+  .overture-name .tree {
+    grid-area: 1 / 1 / 2 / 3;
+    justify-self: center;
+  }
+  .word {
+    grid-row: 2;
+    margin: 0.2em 0 0;
+  }
+  .fruits {
+    margin-bottom: calc(var(--em) * 1.2);
+  }
+  .overture-text {
+    display: grid;
+    gap: 0.75rem;
+  }
+}

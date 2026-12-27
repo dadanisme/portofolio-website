@@ -6,14 +6,14 @@ import { site } from "@/content/site";
 import "./globals.css";
 
 const display = Inknut_Antiqua({
-  variable: "--font-display",
+  variable: "--font-inknut",
   subsets: ["latin"],
-  weight: ["700", "900"],
+  weight: ["900"],
   display: "swap",
 });
 
 const text = Commissioner({
-  variable: "--font-text",
+  variable: "--font-commissioner",
   subsets: ["latin"],
   axes: ["FLAR"],
   display: "swap",
@@ -38,15 +38,28 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#160803",
-  colorScheme: "dark",
+  themeColor: "#1b0c05",
+  colorScheme: "light",
 };
+
+/** Runs before the first paint, so nothing jumps when a choice is remembered. */
+const EARLY = `(function(d){if(!window.WebGL2RenderingContext)d.stage="off";try{if(localStorage.getItem("ramdan:motion")==="still")d.motion="still"}catch(e){}})(document.documentElement.dataset)`;
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${text.variable}`}>
+    <html
+      lang="en"
+      className={`${display.variable} ${text.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: EARLY }} />
+        <noscript>
+          <style>{`.stage{display:none}.dye .dye-hold{opacity:1!important}`}</style>
+        </noscript>
+      </head>
       <body>
         <a className="skip" href="#main">
           Skip to content

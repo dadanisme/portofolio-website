@@ -1,0 +1,114 @@
+/* An act: words on one side, the figures and the real screens on the other. */
+.act {
+  position: relative;
+}
+.act-hold {
+  display: grid;
+  gap: 1.5rem;
+  padding: 3rem var(--gutter) calc(var(--debog) + 2rem);
+}
+.sides h2 {
+  margin-bottom: 0.35em;
+}
+.sides-text {
+  display: grid;
+}
+.sides-text > * {
+  grid-area: 1 / 1;
+  max-width: var(--measure);
+  transition: opacity 350ms ease;
+}
+.sides .actions {
+  margin-top: 1.4rem;
+}
+[data-side="front"] .sides-back,
+[data-side="back"] .sides-front {
+  visibility: hidden;
+  opacity: 0;
+}
+[data-side="back"] .sides {
+  color: var(--color-chalk);
+  background: rgb(20 8 5 / 0.88);
+  box-shadow: 0 0 0 1.75rem rgb(20 8 5 / 0.88);
+}
+[data-side="back"] .sides h2 {
+  color: var(--color-gold);
+}
+[data-side="back"] .sides .button {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-ink);
+}
+[data-side="back"] .sides :focus-visible {
+  outline-color: var(--color-lamp);
+}
+
+.act-set {
+  position: relative;
+  transition: opacity 500ms ease;
+}
+[data-side="back"] .act-set {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* A real screen, planted on a horn rod like any other puppet. */
+.screen {
+  position: relative;
+  background: var(--color-ink);
+  padding: 7px;
+  border-radius: 9% / 4.6%;
+}
+.screen img {
+  display: block;
+  width: 100%;
+  border-radius: 8% / 4%;
+}
+.screen::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: var(--rod, 30svh);
+  background: linear-gradient(var(--color-ink), #4a2410);
+  clip-path: polygon(0 0, 100% 0, 62% 100%, 38% 100%);
+}
+
+.captions ol {
+  display: grid;
+  gap: 0.7rem;
+  align-content: end;
+}
+.captions b {
+  display: block;
+  font-size: 1rem;
+  color: #7d1410;
+}
+.captions [data-said] {
+  transition: opacity 120ms linear;
+}
+.captions [data-said="no"] {
+  opacity: 0;
+}
+
+@media (min-width: 900px) and (min-height: 600px) {
+  .act {
+    height: 185svh;
+  }
+  .act-hold {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    grid-template-columns: minmax(20rem, 27rem) 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    padding-block: 2.5rem var(--debog);
+    align-items: center;
+  }
+  .act-set {
+    height: 100%;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+  }
+}

@@ -2,14 +2,16 @@ import { createProgram, type Program } from "../gl/program";
 import { loadTexture, noiseTexture, type Texture } from "../gl/texture";
 import type { Lamp } from "../lamp";
 import { clothFrag, clothVert } from "../shaders/cloth";
-import type { Dye } from "../types";
+import type { Dye, Spot } from "../types";
 
 export interface ClothState {
   half: [number, number];
   ramp: Float32Array;
   dye: Dye;
-  spot: { x: number; y: number; radius: number; strength: number };
+  spot: Spot;
   ripples: Float32Array;
+  /** Four text blocks as centre and half size. */
+  reads: Float32Array;
   hem: [number, number];
   lift: number;
   time: number;
@@ -28,21 +30,22 @@ export class ClothPass {
     this.noise = noiseTexture(gl);
   }
 
-  private wantBatik() {
-    if (this.asked) return;
+  /** Fetches the dyed pattern. Returns whether it is ready. */
+  wantBatik() {
+    if (this.asked) return !!this.batik;
     this.asked = true;
-    loadTexture(this.gl, "/puppets/batik.webp", {
-      kind: "colour",
-      repeat: true,
-    })
+    const options = { kind: "colour", repeat: true } as const;
+    loadTexture(this.gl, "/puppets/batik.webp", options)
       .then((t) => (this.batik = t))
       .catch(() => window.setTimeout(() => (this.asked = false), 4000));
+    return false;
   }
 
   draw(state: ClothState, lamp: Lamp) {
     const { gl, program: p } = this;
     const [hx, hy] = state.half;
-    if (state.dye.amount > 0 || state.dye.radius > 0) this.wantBatik();
+    const { dye, spot } = state;
+    const dyed = dye.amount > 0 && this.wantBatik();
     gl.uniform1i(p.at("u_shadow"), 0);
     gl.uniform1i(p.at("u_noise"), 1);
     gl.uniform1i(p.at("u_batik"), 2);
@@ -54,15 +57,17 @@ export class ClothPass {
     gl.uniform4f(p.at("u_rect"), -hx, -hy, hx * 2, hy * 2);
     gl.uniform2f(p.at("u_half"), hx, hy);
     gl.uniform3fv(p.at("u_ramp"), state.ramp);
-    const { dye, spot } = state;
     gl.uniform4f(
       p.at("u_dye"),
       dye.x,
       dye.y,
       dye.radius,
-      this.batik ? dye.amount : 0
+      dyed ? dye.amount : 0
     );
     gl.uniform4fv(p.at("u_ripple"), state.ripples);
+    gl.uniform4fv(p.at("u_read"), state.reads);
+    gl.uniform1f(p.at("u_ease"), Math.min(hx, hy) * 0.3);
+    gl.uniform1f(p.at("u_tile"), Math.min(620, 380 + hx * 0.4));
     gl.uniform4f(p.at("u_spot"), spot.x, spot.y, spot.radius, spot.strength);
     gl.uniform2f(p.at("u_hem"), state.hem[0], state.hem[1]);
     gl.uniform1f(p.at("u_lift"), state.lift);

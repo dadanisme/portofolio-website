@@ -1,24 +1,38 @@
 import type { NextConfig } from "next";
 
+const moved = (source: string, destination: string) => ({
+  source,
+  destination,
+  permanent: true,
+});
+
+const DAY = 86400;
+const keep = (source: string, seconds: number) => ({
+  source,
+  headers: [
+    {
+      key: "Cache-Control",
+      value: `public, max-age=${seconds}, stale-while-revalidate=${30 * DAY}`,
+    },
+  ],
+});
+
 const nextConfig: NextConfig = {
   reactCompiler: true,
   turbopack: { root: import.meta.dirname },
   async redirects() {
     return [
-      { source: "/contact", destination: "/#contact", permanent: true },
-      { source: "/work/:path*", destination: "/projects/:path*", permanent: true },
-      { source: "/cv", destination: "/programme", permanent: true },
-      { source: "/resume", destination: "/programme", permanent: true },
+      moved("/contact", "/#contact"),
+      moved("/work", "/projects"),
+      moved("/cv", "/programme"),
+      moved("/resume", "/programme"),
     ];
   },
   async headers() {
     return [
-      {
-        source: "/puppets/:path*",
-        headers: [
-          { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" },
-        ],
-      },
+      keep("/puppets/:path*", 7 * DAY),
+      keep("/kingdom/:path*", 7 * DAY),
+      keep("/work/:path*", 7 * DAY),
     ];
   },
 };

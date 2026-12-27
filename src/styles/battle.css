@@ -1,0 +1,99 @@
+.battle {
+  position: relative;
+  min-height: 100svh;
+  padding: 3rem var(--gutter) calc(var(--debog) + 2rem);
+  overflow: clip;
+}
+.battle:focus {
+  outline: none;
+}
+.battle:focus-visible {
+  outline: 3px solid var(--color-hem);
+  outline-offset: -8px;
+}
+.battle-words {
+  max-width: 34rem;
+  margin-inline: auto;
+  text-align: center;
+  transition: opacity 300ms ease;
+}
+.battle-words h2 {
+  margin-bottom: 0.3em;
+}
+.battle-words .button {
+  margin-top: 1.2rem;
+}
+.battle:not([data-phase="idle"]) .battle-words {
+  visibility: hidden;
+  opacity: 0;
+}
+.battle[data-phase="play"] {
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+}
+.battle-bar {
+  position: absolute;
+  inset: 1.5rem var(--gutter) auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.battle-bar .petals {
+  padding: 0.6rem 0.9rem;
+  background: var(--color-ink);
+}
+.petals {
+  display: flex;
+  gap: 0.35rem;
+  width: max-content;
+}
+.petals i {
+  width: 0.95rem;
+  height: 1.25rem;
+  background: var(--color-gold);
+  border-radius: 100% 0;
+  rotate: 45deg;
+}
+.petals i[data-left="no"] {
+  background: none;
+  box-shadow: inset 0 0 0 2px #a37b45;
+}
+.battle-foe {
+  position: absolute;
+  inset: 6rem var(--gutter) auto;
+  max-width: 27rem;
+  margin-inline: auto;
+  padding: 0.9rem 1.4rem 1.1rem;
+  background: var(--color-ink);
+  color: var(--color-chalk);
+  text-align: center;
+}
+.battle-foe h3 {
+  font-size: 1.6rem;
+  color: var(--color-gold);
+}
+.battle-foe .petals {
+  margin: 0.7rem auto 0;
+}
+.battle-foe .button {
+  margin-top: 1rem;
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-ink);
+}
+.quiet {
+  margin-top: 1rem;
+}
+
+[data-stage="off"] .battle {
+  min-height: 0;
+}
+
+@media (max-width: 759px) {
+  .battle-foe {
+    top: 5.25rem;
+    padding: 0.7rem 1rem 0.9rem;
+  }
+}

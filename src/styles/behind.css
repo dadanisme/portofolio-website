@@ -1,0 +1,112 @@
+/* A tall section: the camera walks around the cloth while the text scrolls. */
+.behind {
+  position: relative;
+  padding: 0 var(--gutter) 182svh;
+}
+.behind-front {
+  min-height: 100svh;
+  display: grid;
+  place-content: start center;
+  padding-top: 12svh;
+  text-align: center;
+}
+.behind-front p {
+  max-width: 22em;
+  font-size: 1.15em;
+}
+.behind-back,
+.troupe {
+  position: relative;
+  max-width: 31rem;
+  padding: 2rem 2.25rem;
+  background: rgb(20 8 5 / 0.88);
+  color: var(--color-chalk);
+}
+.behind-back {
+  margin-top: 105svh;
+}
+.behind-back h2,
+.troupe h3 {
+  color: var(--color-gold);
+  margin-bottom: 0.5em;
+}
+.behind-back h2 {
+  font-size: clamp(2rem, 1.4rem + 2vw, 3.1rem);
+}
+.troupe {
+  margin-top: 34svh;
+}
+.troupe h3 {
+  font-size: 1.6rem;
+}
+.troupe ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1rem;
+  margin: 1rem -0.6rem;
+}
+.troupe button {
+  display: flex;
+  gap: 0.7rem;
+  align-items: baseline;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+  line-height: 1.25;
+}
+.troupe button b {
+  min-width: 1.4em;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-gold);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.troupe small {
+  display: block;
+  font-size: 0.95rem;
+  color: #dcc49a;
+}
+.troupe button:hover {
+  background: #3a1a0d;
+}
+.troupe button:active {
+  background: #52240f;
+}
+.troupe button[aria-pressed="true"] {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+.troupe button[aria-pressed="true"] :is(b, small) {
+  color: var(--color-ink);
+}
+.troupe :focus-visible,
+.behind-back :focus-visible {
+  outline-color: var(--color-gold);
+}
+.troupe-count {
+  font-size: 1rem;
+}
+
+[data-stage="off"] .behind {
+  padding-block: 4rem;
+  background: var(--color-house);
+}
+[data-stage="off"] .behind > * {
+  min-height: 0;
+  margin-block: 0;
+}
+[data-stage="off"] .behind-front {
+  display: none;
+}
+
+@media (max-width: 759px) {
+  .behind-back,
+  .troupe {
+    padding: 1.4rem 1.25rem;
+  }
+  .troupe ul {
+    grid-template-columns: 1fr;
+  }
+}

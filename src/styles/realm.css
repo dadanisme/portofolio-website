@@ -1,0 +1,111 @@
+/* The kingdom: nothing hangs in front of it but one panel of words. */
+.realm {
+  position: relative;
+  height: 230svh;
+}
+.realm-hold {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+.realm-still {
+  display: none;
+}
+.turntable {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: start;
+  gap: 0.75rem;
+  padding: 1.5rem var(--gutter) calc(var(--debog) + 1.5rem);
+}
+.turntable-area {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.turntable-area:active {
+  cursor: grabbing;
+}
+.realm-words,
+.turntable-dial {
+  position: relative;
+  max-width: 27rem;
+  background: var(--color-house);
+  color: var(--color-chalk);
+}
+.realm-words {
+  padding: 1.5rem 1.75rem 1.1rem;
+}
+.realm-words h2 {
+  color: var(--color-gold);
+  font-size: clamp(2rem, 1.4rem + 2vw, 3.1rem);
+  margin-bottom: 0.3em;
+}
+.realm-words small {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #dcc49a;
+}
+.realm :focus-visible {
+  outline-color: var(--color-gold);
+}
+.turntable-dial {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.4rem 1.75rem;
+}
+.turntable-dial span {
+  white-space: nowrap;
+}
+.turntable-dial input {
+  flex: 1;
+  min-width: 0;
+  height: 2rem;
+  accent-color: var(--color-gold);
+}
+
+[data-stage="off"] .realm {
+  height: auto;
+}
+[data-stage="off"] .realm-hold {
+  position: relative;
+  height: auto;
+  min-height: 100svh;
+}
+[data-stage="off"] .realm-still {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+[data-stage="off"] .realm-still img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+[data-stage="off"] .realm-still picture {
+  display: contents;
+}
+[data-stage="off"] .turntable {
+  min-height: 100svh;
+}
+[data-stage="off"] .turntable-area {
+  display: none;
+}
+
+@media (max-width: 759px) {
+  .realm-words {
+    padding: 1.1rem 1.25rem 0.8rem;
+  }
+  .turntable-dial {
+    padding-inline: 1.25rem;
+  }
+}

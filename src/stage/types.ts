@@ -33,6 +33,20 @@ export interface Dye {
   amount: number;
 }
 
+export interface Spot {
+  x: number;
+  y: number;
+  radius: number;
+  strength: number;
+}
+
+/** What a scene asks of the lamp: a pull in pixels, and 0 to 1 darkness. */
+export interface Cue {
+  x: number;
+  y: number;
+  dim: number;
+}
+
 export interface Box {
   x: number;
   y: number;
@@ -43,13 +57,19 @@ export interface Box {
   near: boolean;
 }
 
+/** Paints whatever stands behind a lifted cloth, in drawing buffer pixels. */
+export type Backdrop = (width: number, height: number) => void;
+
 export interface SceneContext {
   frame: Frame;
   view: View;
   mood: Mood;
   dye: Dye;
-  spot: { x: number; y: number; radius: number; strength: number };
+  spot: Spot;
+  cue: Cue;
+  /** How far the cloth is raised, in pixels. */
   lift: { value: number };
+  backdrop: { draw: Backdrop | null };
   box(element: Element): Box;
   ripple(x: number, y: number, strength?: number): void;
   sound(name: string, options?: { gain?: number; pan?: number }): void;
@@ -60,4 +80,10 @@ export interface Scene {
   /** Return false when the scene is off screen and needs no drawing. */
   update(context: SceneContext): boolean;
   dispose?(): void;
+}
+
+/** A scene in place, with the text blocks the light must keep readable. */
+export interface Placed {
+  scene: Scene;
+  texts: Element[];
 }

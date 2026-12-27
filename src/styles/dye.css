@@ -1,0 +1,115 @@
+/* Titik Malam: the cloth is dyed before the words appear on it. */
+.dye {
+  position: relative;
+  color: var(--color-chalk);
+}
+.dye-hold {
+  display: grid;
+  gap: 2rem;
+  padding: 4rem var(--gutter) calc(var(--debog) + 2.5rem);
+  transition: opacity 500ms ease;
+}
+[data-stage="on"] .dye[data-wet="no"] .dye-hold,
+[data-stage="on"] .dye:not([data-wet]) .dye-hold {
+  opacity: 0;
+}
+.dye-words {
+  max-width: 29rem;
+}
+.dye-words h2 {
+  color: var(--color-lamp);
+  margin-bottom: 0.35em;
+}
+.tally {
+  margin: 1.1rem 0 0.4rem;
+}
+.tally li {
+  padding: 0.28rem 0 0.28rem 1.6rem;
+  background: radial-gradient(
+      circle at 0.5rem 1.05rem,
+      var(--color-lamp) 0.19rem,
+      transparent 0.22rem
+    )
+    no-repeat;
+}
+.dye .link:active {
+  color: var(--color-gold);
+}
+.dye :focus-visible {
+  outline-color: var(--color-lamp);
+}
+
+.reel-frame {
+  padding: 0.6rem;
+  background: var(--color-lamp);
+  outline: 2px dotted #5a3512;
+  outline-offset: -0.42rem;
+}
+.reel video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0d1230;
+}
+.reel figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin-top: 0.75rem;
+  padding: 0.35rem 0.75rem;
+  background: #101a45;
+}
+.reel .button {
+  min-width: 5.2rem;
+  background: var(--color-lamp);
+  border-color: var(--color-lamp);
+  color: var(--color-ink);
+}
+.reel .button:hover {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+}
+.reel ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.35rem;
+}
+.reel li button {
+  min-height: 2.75rem;
+  padding-inline: 0.6rem;
+  text-underline-offset: 0.35em;
+}
+.reel li button:hover {
+  text-decoration: underline;
+}
+.reel li button:active {
+  color: var(--color-gold);
+}
+.reel li button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  color: var(--color-lamp);
+}
+
+[data-stage="off"] .dye {
+  background: #101a45;
+}
+
+@media (min-width: 900px) and (min-height: 600px) {
+  .dye {
+    height: 200svh;
+  }
+  .dye-hold {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    grid-template-columns: minmax(19rem, 27rem) 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    padding-block: 2.5rem calc(var(--debog) + 1rem);
+  }
+  .reel-frame {
+    width: min(100%, calc((100svh - 17rem) * 16 / 9));
+  }
+}
