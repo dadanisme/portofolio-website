@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+} from "react";
 import { Still } from "@/components/media/still";
 import { useStage } from "@/components/stage/use-stage";
 import type { BattleState } from "@/stage/battle/kinds";
@@ -17,9 +23,13 @@ const SILENT: BattleState = {
   seconds: 0,
 };
 
+const atBody = () => document.activeElement === document.body;
+
 /** The minigame. The stage draws it; this keeps the words and the buttons. */
 export function Battle() {
   const root = useRef<HTMLElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const played = useRef(false);
   const [state, setState] = useState(SILENT);
   const staged = useStage();
   const playing = state.phase !== "idle";
@@ -32,14 +42,26 @@ export function Battle() {
     return () => section?.removeEventListener("battle:state", hear);
   }, []);
 
+  /** Whoever leaves the stage finds the button that brought them there. */
+  useEffect(() => {
+    const here = root.current?.contains(document.activeElement);
+    if (played.current && !playing && (here || atBody()))
+      button.current?.focus({ preventScroll: true });
+    played.current = playing;
+  }, [playing]);
+
   const send = useCallback((name: "battle:start" | "battle:stop") => {
     root.current?.dispatchEvent(new Event(name));
     window.dispatchEvent(new Event("stage:wake"));
   }, []);
 
-  const start = () => {
-    root.current?.scrollIntoView({ block: "end" });
-    root.current?.focus({ preventScroll: true });
+  const start = (event: MouseEvent) => {
+    const section = root.current;
+    if (!section) return;
+    // A click from the keyboard has no count. Only then the ring is of use.
+    section.dataset.by = event.detail ? "pointer" : "keys";
+    section.scrollIntoView({ block: "start" });
+    section.focus({ preventScroll: true });
     send("battle:start");
   };
 
@@ -62,7 +84,7 @@ export function Battle() {
           that moves the knight can be yours.
         </p>
         {staged && !playing && (
-          <button type="button" className="button" onClick={start}>
+          <button ref={button} type="button" className="button" onClick={start}>
             Take the knight
           </button>
         )}

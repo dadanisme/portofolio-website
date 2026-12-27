@@ -69,7 +69,8 @@ export interface SceneContext {
   cue: Cue;
   /** How far the cloth is raised, in pixels. */
   lift: { value: number };
-  backdrop: { draw: Backdrop | null };
+  /** The painter, and the colour at the top edge of what it paints. */
+  backdrop: { draw: Backdrop | null; tint: string };
   box(element: Element): Box;
   ripple(x: number, y: number, strength?: number): void;
   sound(name: string, options?: { gain?: number; pan?: number }): void;

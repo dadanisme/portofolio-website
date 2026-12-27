@@ -44,6 +44,7 @@ export function create(root: HTMLElement, stage: Stage): Scene {
       near.to(smooth(-0.2, 0.7, t), 5, frame);
       const dawn = lerp(0.08, 1, smooth(0, 0.8, t));
       const far = Math.max(1, (0.85 * height) / width);
+      if (enter >= 1) backdrop.tint = dawn > 0.5 ? "#dfa69c" : "#5b4d68";
       backdrop.draw = (across, down) =>
         pass?.draw({
           ...{ width: across, height: down, dawn, time, yaw: yaw.value },

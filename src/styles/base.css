@@ -6,8 +6,10 @@
 
 @layer base {
   html {
-    background: var(--color-house);
+    background: #dc8c3a;
     scroll-behavior: smooth;
+    /* Focus must not end up behind the trunk at the foot of the screen. */
+    scroll-padding-bottom: calc(var(--debog) + 1.25rem);
     -webkit-text-size-adjust: 100%;
   }
   body {
@@ -17,14 +19,6 @@
     font-variation-settings: "FLAR" 60;
     font-size: clamp(1.0625rem, 0.98rem + 0.32vw, 1.25rem);
     line-height: 1.52;
-    background: radial-gradient(
-        120vmax 90vmax at 50% 40%,
-        #fff0c8 0%,
-        #f5c066 34%,
-        #dc8c3a 74%,
-        #d27c2c 100%
-      )
-      fixed;
     -webkit-font-smoothing: antialiased;
   }
   h1,
@@ -69,6 +63,23 @@
     max-width: 100%;
     height: auto;
   }
+}
+
+/* The lit cloth while the stage is not drawing. A fixed layer, because phones
+   stretch fixed background pictures over the whole page. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  z-index: -1;
+  background: radial-gradient(
+    120vmax 90vmax at 50% 40%,
+    #fff0c8 0%,
+    #f5c066 34%,
+    #dc8c3a 74%,
+    #d27c2c 100%
+  );
 }
 
 .stage {

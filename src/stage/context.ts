@@ -14,7 +14,7 @@ export function clearStage(frame: Frame, tools: Tools): SceneContext {
     spot: { x: 0, y: 0, radius: 1, strength: 0 },
     cue: { x: 0, y: 0, dim: 0 },
     lift: { value: 0 },
-    backdrop: { draw: null },
+    backdrop: { draw: null, tint: "" },
     ...tools,
   };
 }

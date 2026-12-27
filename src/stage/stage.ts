@@ -114,7 +114,7 @@ export class Stage {
     this.ripples.update(dt);
     this.reads.begin();
     const context = clearStage(this.frame(dt), this.tools);
-    const { frame, view } = context;
+    const { frame, view, dye, spot, lift, backdrop } = context;
     const puppets = [];
     for (const { scene, texts } of this.placed) {
       if (!scene.update(context)) continue;
@@ -129,7 +129,7 @@ export class Stage {
     }
     this.moods.update(context.mood, dt, this.still);
     this.pointer.settle(dt);
-    const { dye, spot, lift, backdrop } = context;
+    this.viewport.edge(backdrop.tint || (isOpen(view) ? "#140805" : "#8a1812"));
     this.renderer.render({
       ...{ frame, view, puppets, dye, spot },
       ...{ lamp: this.lamp, mood: this.moods },

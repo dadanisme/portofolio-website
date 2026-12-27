@@ -1,8 +1,9 @@
+import type { MouseEvent } from "react";
 import { BILL, PETALS, type BattleState } from "@/stage/battle/kinds";
 
 interface BoardProps {
   state: BattleState;
-  onAgain: () => void;
+  onAgain: (event: MouseEvent) => void;
   onLeave: () => void;
 }
 

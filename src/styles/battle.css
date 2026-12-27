@@ -7,7 +7,7 @@
 .battle:focus {
   outline: none;
 }
-.battle:focus-visible {
+.battle[data-by="keys"]:not([data-phase="idle"]):focus-visible {
   outline: 3px solid var(--color-hem);
   outline-offset: -8px;
 }

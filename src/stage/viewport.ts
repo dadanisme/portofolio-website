@@ -5,6 +5,7 @@ export class Viewport {
   density = 1;
   private quality = 1;
   private slow = 0;
+  private tint = "";
 
   constructor(private canvas: HTMLCanvasElement) {}
 
@@ -21,6 +22,12 @@ export class Viewport {
     this.canvas.width = Math.round(w * density);
     this.canvas.height = Math.round(h * density);
     return true;
+  }
+
+  /** Safari paints its bars like the element beside them, so tell it which. */
+  edge(tint: string) {
+    if (tint !== this.tint) this.canvas.style.backgroundColor = tint;
+    this.tint = tint;
   }
 
   /** Watches frame times in milliseconds. */
