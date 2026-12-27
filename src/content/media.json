@@ -167,44 +167,6 @@
       "poster": "poster-colour",
       "audio": false
     },
-    "poster-title": {
-      "kind": "poster",
-      "w": 1920,
-      "h": 1080,
-      "widths": [640, 1280, 1920],
-      "alt": "Title screen of the game Titik Malam with drifting stars over blue hills.",
-      "src": "/work/titik-malam/poster-title"
-    },
-    "clip-title": {
-      "kind": "clip",
-      "w": 1280,
-      "h": 720,
-      "widths": [1280],
-      "alt": "Title screen of the game Titik Malam with drifting stars over blue hills.",
-      "src": "/work/titik-malam/clip-title",
-      "files": ["/work/titik-malam/clip-title.mp4"],
-      "poster": "poster-title",
-      "audio": false
-    },
-    "poster-meadow": {
-      "kind": "poster",
-      "w": 1920,
-      "h": 1080,
-      "widths": [640, 1280, 1920],
-      "alt": "A small character fights red creatures on a brown ledge under a starry blue sky.",
-      "src": "/work/titik-malam/poster-meadow"
-    },
-    "clip-meadow": {
-      "kind": "clip",
-      "w": 1280,
-      "h": 720,
-      "widths": [1280],
-      "alt": "A small character fights red creatures on a brown ledge under a starry blue sky.",
-      "src": "/work/titik-malam/clip-meadow",
-      "files": ["/work/titik-malam/clip-meadow.mp4"],
-      "poster": "poster-meadow",
-      "audio": false
-    },
     "poster-drizzle": {
       "kind": "poster",
       "w": 1920,
