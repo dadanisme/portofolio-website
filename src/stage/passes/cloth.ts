@@ -67,7 +67,7 @@ export class ClothPass {
     );
     gl.uniform4fv(p.at("u_ripple"), state.ripples);
     gl.uniform4fv(p.at("u_read"), state.reads);
-    gl.uniform1f(p.at("u_ease"), Math.min(hx, hy) * 0.3);
+    gl.uniform1f(p.at("u_ease"), Math.min(hx, hy) * 0.3 + 40);
     gl.uniform1f(p.at("u_tile"), Math.min(620, 380 + hx * 0.4));
     gl.uniform4f(p.at("u_spot"), spot.x, spot.y, spot.radius, spot.strength);
     gl.uniform2f(p.at("u_hem"), state.hem[0], state.hem[1]);

@@ -83,7 +83,7 @@
 .captions b {
   display: block;
   font-size: 1rem;
-  color: #7d1410;
+  color: #650f0c;
 }
 .captions :is([data-said], b) {
   transition: opacity 120ms linear;
