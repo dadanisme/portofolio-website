@@ -41,7 +41,7 @@ scripts/puppets/  Python that draws the puppets
 - Coordinates are CSS pixels from the centre of the view, y down. The cloth is at z = 0, the lamp behind it.
 - `scenes/walk.ts` moves the camera around the cloth. Only write to `view` while the camera is really moving, because all near scenes share it.
 - State on `<html>`: `data-stage="on|off"`, `data-motion="still"`. Everything that moves must respect `frame.still`.
-- Events: `stage:wake` (draw at full rate), `stage:sound`, `troupe:call`, `battle:start`, `battle:stop`, `battle:state`.
+- Events: `stage:wake` (draw at full rate), `stage:sound` (one strike), `sound:start` (wake the orchestra, only during a click), `troupe:call`, `battle:start`, `battle:stop`, `battle:state`.
 
 ## Conventions
 

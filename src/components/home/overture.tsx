@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Still } from "@/components/media/still";
 import { troupeSize } from "@/content/site";
 import { Fruits } from "./fruits";
+import { StartShow } from "./start-show";
 
 export function Overture() {
   return (
@@ -26,9 +27,7 @@ export function Overture() {
           {troupeSize} AI agents.
         </p>
         <p className="actions" data-read>
-          <a className="button" href="#behind">
-            Start the show
-          </a>
+          <StartShow />
           <Link className="link" href="/programme">
             Read the programme
           </Link>

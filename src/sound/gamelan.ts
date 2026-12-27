@@ -10,13 +10,13 @@ const AHEAD = 0.3;
 const TICK_MS = 100;
 
 interface Engine {
-  ctx: AudioContext;
   mixer: Mixer;
   conductor: ReturnType<typeof createConductor>;
   ready: Promise<void>;
 }
 
-export function createGamelan(): Gamelan {
+/** Takes over a context that was opened during a click, and closes it at the end. */
+export function createGamelan(ctx: AudioContext): Gamelan {
   let engine: Engine | undefined;
   let running = false;
   let act: Act = 0;
@@ -25,7 +25,6 @@ export function createGamelan(): Gamelan {
   let sleep: ReturnType<typeof setTimeout> | undefined;
 
   const build = (): Engine => {
-    const ctx = new AudioContext({ latencyHint: "playback" });
     const { bank, ready, complete } = loadBank();
     complete.catch(() => {});
     const mixer = createMixer(ctx, bank);
@@ -33,7 +32,7 @@ export function createGamelan(): Gamelan {
     const conductor = createConductor(mixer);
     conductor.setAct(act);
     conductor.setIntensity(intensity);
-    return { ctx, mixer, conductor, ready };
+    return { mixer, conductor, ready };
   };
 
   const halt = (): void => {
@@ -43,7 +42,7 @@ export function createGamelan(): Gamelan {
 
   const pulse = (): void => {
     if (!engine || !running || timer !== undefined || document.hidden) return;
-    const { ctx, conductor } = engine;
+    const { conductor } = engine;
     conductor.cue(ctx.currentTime + 0.1);
     const tick = () => conductor.scheduleUntil(ctx.currentTime + AHEAD);
     tick();
@@ -54,7 +53,7 @@ export function createGamelan(): Gamelan {
 
   const fade = (to: number, seconds: number): void => {
     if (!engine) return;
-    const { ctx, mixer } = engine;
+    const { mixer } = engine;
     mixer.output.cancelScheduledValues(ctx.currentTime);
     mixer.output.setValueAtTime(mixer.output.value, ctx.currentTime);
     mixer.output.linearRampToValueAtTime(to, ctx.currentTime + seconds);
@@ -70,7 +69,7 @@ export function createGamelan(): Gamelan {
       clearTimeout(sleep);
       const current = (engine ??= build());
       document.addEventListener("visibilitychange", onVisibility);
-      await current.ctx.resume();
+      await ctx.resume();
       await current.ready;
       if (!running || engine !== current) return;
       fade(1, 2);
@@ -81,9 +80,8 @@ export function createGamelan(): Gamelan {
       running = false;
       halt();
       document.removeEventListener("visibilitychange", onVisibility);
-      const { ctx, mixer } = engine;
       fade(0, 0.8);
-      mixer.cut(ctx.currentTime + 0.85);
+      engine.mixer.cut(ctx.currentTime + 0.85);
       sleep = setTimeout(() => void ctx.suspend(), 900);
     },
     setAct(next) {
@@ -97,7 +95,7 @@ export function createGamelan(): Gamelan {
     strike(kind, { gain = 1, pan = 0, pitch = 1 } = {}) {
       if (!running || !engine) return;
       const rate = pitch * (0.985 + Math.random() * 0.03);
-      engine.mixer.play(kind, engine.ctx.currentTime + 0.005, {
+      engine.mixer.play(kind, ctx.currentTime + 0.005, {
         gain: gain * STRIKE_GAIN[kind],
         pan,
         rate,
@@ -109,7 +107,7 @@ export function createGamelan(): Gamelan {
       clearTimeout(sleep);
       if (typeof document !== "undefined")
         document.removeEventListener("visibilitychange", onVisibility);
-      void engine?.ctx.close();
+      void ctx.close();
       engine = undefined;
     },
   };

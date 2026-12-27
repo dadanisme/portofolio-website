@@ -1,41 +1,64 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import type { Gamelan } from "@/sound/types";
+import { usePathname } from "next/navigation";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { followShow } from "@/sound/follow-show";
+import type { Gamelan } from "@/sound/types";
 
-/** The orchestra. Silent until somebody asks for it. */
+/** The orchestra. Silent until somebody presses this button or starts the show. */
 export function SoundToggle() {
+  const speaker = useRef<AudioContext | null>(null);
   const gamelan = useRef<Gamelan | null>(null);
+  const wanted = useRef(false);
+  const path = usePathname();
   const [state, setState] = useState<"off" | "tuning" | "on">("off");
 
+  // Every page brings new sections, so the music looks for them again.
   useEffect(() => {
     if (state !== "on" || !gamelan.current) return;
     return followShow(gamelan.current);
-  }, [state]);
+  }, [state, path]);
 
   useEffect(() => () => gamelan.current?.dispose(), []);
 
-  const toggle = async () => {
-    if (state !== "off") {
-      gamelan.current?.stop();
-      return setState("off");
-    }
+  const hush = () => {
+    wanted.current = false;
+    if (gamelan.current) gamelan.current.stop();
+    else void speaker.current?.suspend();
+    setState("off");
+  };
+
+  const play = async () => {
+    if (wanted.current) return;
+    wanted.current = true;
     setState("tuning");
     try {
-      if (!gamelan.current) {
-        const { createGamelan } = await import("@/sound/gamelan");
-        gamelan.current = createGamelan();
-      }
+      // Safari opens the sound only during the click, not after a download.
+      speaker.current ??= new AudioContext({ latencyHint: "playback" });
+      void speaker.current.resume();
+      const { createGamelan } = await import("@/sound/gamelan");
+      gamelan.current ??= createGamelan(speaker.current);
+      if (!wanted.current) return;
       await gamelan.current.start();
-      setState("on");
+      if (wanted.current) setState("on");
     } catch {
-      setState("off");
+      hush();
     }
   };
 
+  const begin = useEffectEvent(() => void play());
+  useEffect(() => {
+    const start = () => begin();
+    window.addEventListener("sound:start", start);
+    return () => window.removeEventListener("sound:start", start);
+  }, []);
+
   return (
-    <button type="button" aria-pressed={state !== "off"} onClick={toggle}>
+    <button
+      type="button"
+      aria-pressed={state !== "off"}
+      onClick={() => (state === "off" ? void play() : hush())}
+    >
       <svg
         viewBox="0 0 24 24"
         aria-hidden="true"
