@@ -77,7 +77,7 @@ export function create(root: HTMLElement): Scene {
       hand.to(speech.speaker === "student" ? 1 : 0, 6, frame);
       talk(frame);
       sound(frame);
-      turn.update(root, context, here, frame.narrow ? 0 : 0.3);
+      turn.update(root, context, here, frame.narrow ? 0 : 0.38);
       return true;
     },
   };

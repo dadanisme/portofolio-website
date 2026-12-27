@@ -38,7 +38,7 @@ vec3 soak(vec3 col, vec2 p, vec2 q, float e, float weave, float calm) {
   float wet = u_dye.w * (1.0 - smoothstep(-26.0, 10.0, d));
   float rim = u_dye.w * smoothstep(-90.0, -6.0, d) * (1.0 - smoothstep(-6.0, 14.0, d));
   vec4 b = texture(u_batik, q / u_tile);
-  b.r *= 1.0 - calm * 0.94;
+  b.rg *= 1.0 - calm * vec2(0.96, 0.9);
   float vein = texture(u_noise, q * 0.0031).g;
   float crack = smoothstep(0.5, 0.52, vein) * (1.0 - smoothstep(0.52, 0.545, vein));
   float lit = mix(clamp(e, 0.0, 1.15), clamp(e, 0.42, 0.7), calm);
@@ -106,7 +106,7 @@ void main() {
   float weft = texture(u_noise, grid * vec2(0.006, 0.31)).b;
   float weave = warp + weft - 1.0;
   col *= 1.0 + weave * 0.13;
-  if (u_dye.w > 0.0) col = soak(col, p, v_q + p - v_p, e, weave, calm.y);
+  if (u_dye.w > 0.0) col = soak(col, p, v_q + p - v_p, e, weave, calm.x);
 
   vec2 suv = vec2(p.x / u_half.x, -p.y / u_half.y) * 0.5 + 0.5;
   vec3 t = mix(texture(u_shadow, suv).rgb, vec3(1.0), calm.y * 0.92);

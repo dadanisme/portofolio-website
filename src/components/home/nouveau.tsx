@@ -20,9 +20,7 @@ export function Nouveau() {
             front={work.front.map((text) => (
               <p key={text}>{text}</p>
             ))}
-            back={work.behind.map((text) => (
-              <p key={text}>{text}</p>
-            ))}
+            back={<p>{work.behind[1]}</p>}
           >
             <a className="link" href={work.links[1].href}>
               {work.links[1].label}

@@ -1,3 +1,4 @@
+/* The other projects, planted in rows like the puppets beside the cloth. */
 .row {
   position: relative;
   padding: 5rem var(--gutter) 3rem;
@@ -10,17 +11,17 @@
 }
 .row-cast {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem 0.75rem;
-  margin-top: 2rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem 1rem;
+  margin-top: 2.5rem;
 }
 .row-cast a {
   display: grid;
-  gap: 0.2rem;
+  gap: 0.35rem;
   text-align: center;
 }
 .row-mark {
-  height: 11.5rem;
+  height: 10.5rem;
 }
 .row-name {
   font-weight: 700;
@@ -30,9 +31,9 @@
   text-underline-offset: 0.25em;
 }
 .row-line {
-  display: block;
   font-size: 1rem;
   line-height: 1.4;
+  text-wrap: balance;
 }
 .row-cast a:hover .row-name {
   text-decoration-thickness: 3px;
@@ -41,48 +42,25 @@
   color: var(--color-hem);
 }
 
-@media (min-width: 640px) and (max-width: 1099px) {
+@media (min-width: 640px) {
+  .row-cast {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .row-mark {
+    height: 13rem;
+  }
+}
+@media (min-width: 900px) {
   .row-cast {
     grid-template-columns: repeat(4, 1fr);
   }
 }
-
-@media (min-width: 1100px) {
-  .row {
-    min-height: 100svh;
-    display: grid;
-    align-content: space-between;
-    padding-block: 5rem calc(var(--debog) + 1rem);
-  }
+@media (min-width: 1200px) {
   .row-cast {
-    position: relative;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 0;
-    align-items: start;
-    padding-bottom: 6.5rem;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 2.75rem 1.25rem;
   }
   .row-mark {
-    height: min(43svh, 19vw);
-  }
-  .row-name {
-    padding-inline: 0.3rem;
-    font-size: 1rem;
-  }
-  .row-line {
-    position: absolute;
-    inset: auto 0 0.75rem;
-    margin-inline: auto;
-    max-width: 34rem;
-    font-size: 1.25rem;
-    opacity: 0;
-  }
-  .row-cast a:is(:hover, :focus-visible) .row-line {
-    opacity: 1;
-  }
-}
-
-@media (min-width: 1100px) and (hover: none) {
-  .row-line {
-    display: none;
+    height: min(16rem, 16.5vw);
   }
 }

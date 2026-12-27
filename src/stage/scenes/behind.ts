@@ -24,6 +24,7 @@ export function create(root: HTMLElement): Scene {
       (b.y + (side * b.h) / 2) / height + 0.5;
     const away = 1 - (edge(box(first), -1) - 0.92) / 0.98;
     const home = 1 - (edge(box(last), 1) + 0.8) / 0.88;
+    if (away <= 0 || home >= 1) return 0;
     if (still) {
       const cut = (at: number) => 1 - clamp(Math.abs(at - 0.8) / 0.12);
       cue.dim = Math.max(cut(away), cut(home));

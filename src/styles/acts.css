@@ -99,17 +99,17 @@
     gap: 0;
   }
   .mark-boar {
-    width: 41%;
-    height: 33svh;
+    width: 45%;
+    height: min(27svh, 17vw);
     margin: 0 0 1.5svh;
   }
   .act-nouveau .screens {
     display: flex;
     align-items: end;
     gap: 1.25rem;
-    width: 38%;
+    width: 36%;
     margin-bottom: 19svh;
-    margin-left: -4%;
+    margin-left: -3%;
   }
   .act-nouveau .screen {
     width: min(48%, 26svh);
@@ -120,8 +120,8 @@
     --rod: 27svh;
   }
   .mark-family {
-    width: 27%;
-    height: 34svh;
+    width: 26%;
+    height: min(29svh, 18vw);
     margin: 0 0 1.5svh;
   }
 }

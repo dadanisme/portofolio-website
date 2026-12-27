@@ -38,9 +38,7 @@ export function Ogmo() {
             front={work.front.map((text) => (
               <p key={text}>{text}</p>
             ))}
-            back={work.behind.map((text) => (
-              <p key={text}>{text}</p>
-            ))}
+            back={<p>{work.behind[0]}</p>}
           >
             <a className="link" href={work.links[0].href}>
               Visit {work.links[0].label}

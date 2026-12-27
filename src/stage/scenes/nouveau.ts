@@ -75,8 +75,8 @@ export function create(root: HTMLElement): Scene {
       boar.turn({ ear: sway * 9 + squash * 60 });
       family.rotation = still ? 0 : wobble(time * 0.7, 9) * 0.006;
       family.turn({ arm: -102 + sway * 14 });
-      drop(context, show, size * 0.62);
-      turn.update(root, context, here, frame.narrow ? 0 : -0.3);
+      drop(context, show, size * 0.85);
+      turn.update(root, context, here, frame.narrow ? 0 : -0.38);
       return true;
     },
   };

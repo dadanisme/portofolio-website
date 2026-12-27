@@ -85,10 +85,11 @@
   font-size: 1rem;
   color: #7d1410;
 }
-.captions [data-said] {
+.captions :is([data-said], b) {
   transition: opacity 120ms linear;
 }
-.captions [data-said="no"] {
+.captions [data-said="no"],
+.captions li:has([data-said="no"]:first-child) b {
   opacity: 0;
 }
 

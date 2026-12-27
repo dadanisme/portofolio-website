@@ -80,7 +80,7 @@ export function create(root: HTMLElement): Scene {
       const { height, width, unit } = frame;
       const arena: Arena = {
         ground: b.y + b.h / 2 - unit * (frame.narrow ? 0.17 : 0.09),
-        size: Math.min(height * 0.52, width * 0.66),
+        size: Math.min(height * 0.47, width * 0.66),
         left: -width * 0.42,
         right: width * 0.24,
       };

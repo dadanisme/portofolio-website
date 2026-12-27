@@ -45,9 +45,9 @@ export function create(root: HTMLElement, stage: Stage): Scene {
           pitch: narrow ? 0.26 : lerp(0.32, 0.23, near.value),
           distance: narrow
             ? lerp(2500, 2050, near.value)
-            : lerp(1350, 900, near.value),
+            : lerp(1400, 980, near.value),
           centre: narrow ? [10, 110, 0] : [40, 78, 10],
-          shiftX: narrow ? 0 : 0.2,
+          shiftX: narrow ? 0 : 0.3,
           shiftY: narrow ? 0.34 : 0.02,
         });
       return true;

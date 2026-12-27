@@ -65,12 +65,13 @@ export class Turn {
       root.dispatchEvent(new CustomEvent("stage:left", { bubbles: true }));
     const goal = asked && here >= 0.45 ? 1 : this.at > 0 ? 2 : 0;
     const step = frame.dt / (frame.still ? 0.5 : SECONDS);
-    this.at = Math.min(Math.max(this.at, 0) + step, Math.max(goal, 0));
+    this.at = Math.min(this.at + step, goal);
     if (this.at >= 2) this.at = 0;
+    if (!this.at) return 0;
     const part = this.at % 1;
     const whole = Math.floor(this.at);
     if (frame.still) {
-      cue.dim = this.at === 1 || this.at === 0 ? 0 : Math.sin(part * Math.PI);
+      cue.dim = this.at === 1 ? 0 : Math.sin(part * Math.PI);
       view.theta = (whole + (part > 0.5 ? 1 : 0)) * Math.PI;
     } else view.theta = (whole + smooth(0, 1, part)) * Math.PI;
     const side = 0.5 - 0.5 * Math.cos(view.theta);

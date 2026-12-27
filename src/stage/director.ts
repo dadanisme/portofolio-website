@@ -9,6 +9,10 @@ export class Director {
 
   private constructor(readonly stage: Stage) {
     const options = { passive: true, signal: this.abort.signal };
+    this.stage.onSound = (name, options) => {
+      const detail = { name, options };
+      window.dispatchEvent(new CustomEvent("stage:sound", { detail }));
+    };
     window.addEventListener("scroll", () => this.stage.wake(), options);
     window.addEventListener("resize", () => this.stage.wake(), options);
     window.addEventListener("keydown", () => this.stage.wake(), options);
