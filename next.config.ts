@@ -1,21 +1,26 @@
 import type { NextConfig } from "next";
-import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   reactCompiler: true,
-  pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
-  turbopack: {
-    root: "/",
+  turbopack: { root: import.meta.dirname },
+  async redirects() {
+    return [
+      { source: "/contact", destination: "/#contact", permanent: true },
+      { source: "/work/:path*", destination: "/projects/:path*", permanent: true },
+      { source: "/cv", destination: "/programme", permanent: true },
+      { source: "/resume", destination: "/programme", permanent: true },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: "/puppets/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" },
+        ],
+      },
+    ];
   },
 };
 
-const withMDX = createMDX({
-  extension: /\.mdx?$/,
-  options: {
-    remarkPlugins: [],
-    rehypePlugins: [],
-  },
-});
-
-export default withMDX(nextConfig);
+export default nextConfig;
