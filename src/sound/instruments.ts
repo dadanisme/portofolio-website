@@ -1,20 +1,6 @@
+import { modal } from "./modal";
 import { hz } from "./tuning";
-import type { Recipe, Tone } from "./types";
-
-/** [ratio, amp, decay s, attack s] */
-type Mode = [number, number, number, number?];
-
-const modal = (
-  f: number,
-  modes: Mode[],
-  beat: number,
-  twin: number
-): Tone[] => [
-  ...modes.map(([r, a, d, at]): Tone => [f * r, a, d, at]),
-  ...modes
-    .slice(0, twin)
-    .map(([r, a, d, at]): Tone => [f * r + beat, a * 0.65, d * 0.9, at]),
-];
+import type { Recipe } from "./types";
 
 export const saron = (degree: number): Recipe => ({
   len: 2.4,

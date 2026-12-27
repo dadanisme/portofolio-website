@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../styles/base.css";
+@import "../styles/controls.css";
 @import "../styles/chrome.css";
 @import "../styles/overture.css";
 @import "../styles/behind.css";
@@ -13,8 +14,10 @@
 @import "../styles/career.css";
 @import "../styles/closing.css";
 @import "../styles/work.css";
+@import "../styles/gallery.css";
 @import "../styles/cast.css";
 @import "../styles/programme.css";
+@import "../styles/print.css";
 @import "../styles/still.css";
 
 @theme {

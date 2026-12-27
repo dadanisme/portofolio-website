@@ -91,56 +91,6 @@ section[id] {
   scroll-margin-top: 0;
 }
 
-/* Above the tall line boxes of the display face. */
-.button,
-.link {
-  position: relative;
-  z-index: 1;
-}
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.9rem;
-  padding: 0.55em 1.25em;
-  background: var(--color-ink);
-  color: var(--color-lamp);
-  border: 2px solid var(--color-ink);
-  border-radius: 2px;
-  text-align: center;
-}
-.button:hover {
-  background: var(--color-hem);
-  border-color: var(--color-hem);
-}
-.button:active {
-  translate: 0 2px;
-}
-.button-small {
-  min-height: 2.75rem;
-  padding: 0.3em 0.9em;
-  font-size: 1rem;
-}
-.link {
-  display: inline-block;
-  padding-block: 0.55em;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.3em;
-}
-.link:hover {
-  text-decoration-thickness: 4px;
-}
-.link:active {
-  color: var(--color-hem);
-}
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.5rem;
-  align-items: center;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

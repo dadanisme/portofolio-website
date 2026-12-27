@@ -26,38 +26,6 @@
   padding: 1rem var(--gutter) 3rem;
 }
 
-.plate {
-  padding: 0.5rem;
-  background: var(--color-ink);
-  border-radius: 2px;
-}
-.plate img {
-  display: block;
-  width: 100%;
-}
-.gallery {
-  padding: 2rem var(--gutter) 3rem;
-}
-.gallery-wide {
-  display: grid;
-  gap: 1.25rem;
-}
-.plate-phone {
-  width: min(62vw, 16rem);
-  margin-inline: auto;
-}
-.gallery-phones {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem 0.75rem;
-}
-.gallery-phones .screen::after {
-  display: none;
-}
-.gallery-phones + .gallery-wide {
-  margin-top: 2.5rem;
-}
-
 .does {
   display: grid;
   gap: 1.25rem;
@@ -135,36 +103,6 @@
     grid-area: 1 / 2 / 3 / 3;
     height: 80svh;
     margin-bottom: 1svh;
-  }
-  .gallery-wide {
-    gap: 3.5rem;
-  }
-  .gallery-wide .plate {
-    width: 74%;
-  }
-  .gallery-wide .plate:nth-child(even) {
-    margin-left: auto;
-  }
-  .gallery-wide .plate-phone {
-    width: 17rem;
-  }
-  .gallery-phones {
-    display: flex;
-    justify-content: center;
-    align-items: end;
-    gap: clamp(1rem, 2.4vw, 2.5rem);
-    padding-bottom: 22svh;
-  }
-  .gallery-phones .screen {
-    width: min(19vw, 17.5rem);
-    --rod: 22svh;
-  }
-  .gallery-phones .screen::after {
-    display: block;
-  }
-  .gallery-phones .screen:nth-child(even) {
-    margin-bottom: 9svh;
-    --rod: 31svh;
   }
   .does {
     grid-template-columns: 1fr 1.6fr;
