@@ -43,3 +43,6 @@ next-env.d.ts
 *.swo
 *~
 
+
+# Browser helper
+.playwright-mcp

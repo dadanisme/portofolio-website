@@ -91,6 +91,12 @@ section[id] {
   scroll-margin-top: 0;
 }
 
+/* Above the tall line boxes of the display face. */
+.button,
+.link {
+  position: relative;
+  z-index: 1;
+}
 .button {
   display: inline-flex;
   align-items: center;

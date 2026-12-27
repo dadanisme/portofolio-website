@@ -15,15 +15,15 @@ Four rules carry the whole site:
 
 ## Colour
 
-| Token | Value | Role |
-|---|---|---|
-| `lamp` | `#FFF0C8` | hottest point of the cloth |
-| `cloth` | `#F2B45A` | lit cotton, page colour in front |
-| `ember` | `#C4691F` | falloff toward the edges |
-| `ink` | `#1C0B04` | shadows and text in front |
-| `house` | `#140805` | the dark room behind the screen |
-| `gold` | `#E4B04A` | gilded leather, text accents behind the screen |
-| `hem` | `#A3201A` | the red border of the cloth, the one accent |
+| Token   | Value     | Role                                           |
+| ------- | --------- | ---------------------------------------------- |
+| `lamp`  | `#FFF0C8` | hottest point of the cloth                     |
+| `cloth` | `#F2B45A` | lit cotton, page colour in front               |
+| `ember` | `#C4691F` | falloff toward the edges                       |
+| `ink`   | `#1C0B04` | shadows and text in front                      |
+| `house` | `#140805` | the dark room behind the screen                |
+| `gold`  | `#E4B04A` | gilded leather, text accents behind the screen |
+| `hem`   | `#A3201A` | the red border of the cloth, the one accent    |
 
 Neutral text behind the screen is `#F8E9CB`. Dawn swaps `cloth` for a pale rose and blue. The painted puppets use the traditional stepped colours (red, blue, green, gold) and only appear behind the screen.
 

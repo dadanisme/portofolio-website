@@ -16,6 +16,8 @@
   align-items: end;
   font-size: var(--em);
   line-height: 1;
+  /* The letters reach far above and below their line, over the buttons. */
+  pointer-events: none;
 }
 .word {
   width: max-content;

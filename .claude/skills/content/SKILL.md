@@ -7,17 +7,17 @@ description: Use when changing what the portfolio says - projects, career, conta
 
 Everything the site says lives in `src/content`. Pages only lay it out.
 
-| What                               | File                                       |
-| ---------------------------------- | ------------------------------------------ |
-| Name, links, e-mail, agents        | `src/content/site.ts`                      |
-| The four main projects             | `src/content/work/headliners.ts`           |
-| Smaller own projects               | `src/content/work/own.ts`                  |
-| Client and community work          | `src/content/work/clients.ts`, `more.ts`   |
-| Career, education, skills          | `src/content/career.ts`                    |
+| What                               | File                                                    |
+| ---------------------------------- | ------------------------------------------------------- |
+| Name, links, e-mail, agents        | `src/content/site.ts`                                   |
+| The four main projects             | `src/content/work/headliners.ts`                        |
+| Smaller own projects               | `src/content/work/own.ts`                               |
+| Client and community work          | `src/content/work/clients.ts`, `more.ts`                |
+| Career, education, skills          | `src/content/career.ts`                                 |
 | Pictures and clips, with alt texts | `src/content/media.json`, files in `public/work/<slug>` |
-| Clips on the Titik Malam scenes    | `src/content/takes.ts`                     |
-| Download of the game               | `src/content/game.ts`                      |
-| Emblems on the tree of life        | `src/content/fruits.ts`                    |
+| Clips on the Titik Malam scenes    | `src/content/takes.ts`                                  |
+| Download of the game               | `src/content/game.ts`                                   |
+| Emblems on the tree of life        | `src/content/fruits.ts`                                 |
 
 ## Add a project
 
