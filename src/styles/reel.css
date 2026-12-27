@@ -1,5 +1,7 @@
 /* Clips of the game in a batik-stitched frame, with a strip of buttons. */
 .reel-frame {
+  /* Never taller than the window, so a phone on its side sees the whole clip. */
+  width: min(100%, calc((100svh - 8rem) * 16 / 9));
   padding: 0.6rem;
   background: var(--color-lamp);
   outline: 2px dotted #5a3512;
@@ -23,13 +25,13 @@
 }
 .reel .button {
   min-width: 5.2rem;
-  background: var(--color-lamp);
+  background: transparent;
   border-color: var(--color-lamp);
-  color: var(--color-ink);
+  color: var(--color-lamp);
 }
 .reel .button:hover {
-  background: var(--color-gold);
-  border-color: var(--color-gold);
+  background: var(--color-lamp);
+  color: var(--color-ink);
 }
 .reel ul {
   display: flex;

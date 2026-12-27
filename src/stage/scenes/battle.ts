@@ -48,15 +48,17 @@ export function create(root: HTMLElement): Scene {
   }
 
   function idle({ frame }: SceneContext, arena: Arena, show: number) {
-    const { time, still } = frame;
+    const { time, still, width, height } = frame;
     const beat = still ? 0.6 : time;
     const near = arena.size * (0.52 + 0.12 * Math.sin(beat * 0.7));
     const scale = arena.size / TALL.ksatria;
     const y = arena.ground;
+    // On a phone on its side the words need the left half.
+    const mid = height < 480 && width > 600 ? width * 0.17 : 0;
     const { puppet } = fight.knight;
     puppet.opacity = 1;
-    arrive(puppet, { x: -near, y, scale }, show, -200);
-    arrive(rival, { x: near, y, scale }, show, 200);
+    arrive(puppet, { x: mid - near, y, scale }, show, -200);
+    arrive(rival, { x: mid + near, y, scale }, show, 200);
     puppet.rotation = wobble(beat * 0.9, 1) * 0.04;
     rival.rotation = wobble(beat * 1.1, 4) * 0.05;
     puppet.turn({
@@ -79,7 +81,9 @@ export function create(root: HTMLElement): Scene {
       const { enter, leave, here } = stay(b, frame);
       const { height, width, unit } = frame;
       const arena: Arena = {
-        ground: b.y + b.h / 2 - unit * (frame.narrow ? 0.17 : 0.09),
+        // Never lower than the top of the menu.
+        ground:
+          b.y + b.h / 2 - Math.max(66, unit * (frame.narrow ? 0.17 : 0.09)),
         size: Math.min(height * 0.47, width * 0.58),
         left: -width * 0.42,
         right: width * 0.24,

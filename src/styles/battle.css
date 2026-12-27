@@ -1,7 +1,7 @@
 .battle {
   position: relative;
   min-height: 100svh;
-  padding: 3rem var(--gutter) calc(var(--debog) + 2rem);
+  padding: min(3rem, 4.6svh) var(--gutter) calc(var(--debog) + 2rem);
   overflow: clip;
 }
 .battle:focus {
@@ -19,6 +19,17 @@
 }
 .battle-words h2 {
   margin-bottom: 0.3em;
+}
+/* A phone on its side: the words stand beside the fighters. */
+@media (max-height: 480px) and (min-width: 600px) {
+  .battle-words {
+    max-width: 21rem;
+    margin-inline: 0;
+    text-align: left;
+  }
+  .battle-words h2 {
+    font-size: 2rem;
+  }
 }
 .battle-words .button {
   margin-top: 1.2rem;

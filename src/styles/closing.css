@@ -9,7 +9,9 @@
   text-align: center;
 }
 .closing-tree {
-  height: min(50svh, 100vw);
+  /* Whoever comes for the address sees it at once, also in a low window. */
+  --room: calc(100svh - var(--debog) - 24.5rem);
+  height: min(50svh, 100vw, max(8.5rem, var(--room)));
   aspect-ratio: 890 / 1609;
 }
 .closing-words {
@@ -31,4 +33,23 @@
   justify-content: center;
   gap: 0.25rem 2rem;
   margin-top: 0.5rem;
+}
+
+/* A phone on its side: the tree stands beside the words. */
+@media (max-height: 480px) and (min-width: 600px) {
+  .closing {
+    grid-template-columns: auto minmax(0, 1fr);
+    place-items: center start;
+    align-content: center;
+    gap: 2.5rem;
+    padding-block: 1rem calc(var(--debog) + 1rem);
+    text-align: left;
+  }
+  .closing-tree {
+    height: 66svh;
+  }
+  .closing .actions,
+  .closing-links {
+    justify-content: start;
+  }
 }

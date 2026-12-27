@@ -5,7 +5,8 @@
   grid-template: 1fr auto / 1fr;
   gap: 1rem;
   padding: 1.75rem var(--gutter) calc(var(--debog) + 1.25rem);
-  --tree: min(75svh, 56vw);
+  /* The last limit keeps the line and the buttons above the menu. */
+  --tree: min(75svh, 56vw, calc(100svh - var(--debog) - 8rem));
   --em: min(12.3vw, 26svh);
 }
 .overture-name {
@@ -78,6 +79,12 @@
 .fruits a:is(:hover, :focus-visible) span {
   opacity: 1;
 }
+/* On a tree this small the fruits would lie on top of each other. */
+@media (max-height: 599px) {
+  .fruits {
+    display: none;
+  }
+}
 
 .overture-text {
   display: flex;
@@ -89,12 +96,13 @@
   max-width: var(--measure);
 }
 .overture-text p + p {
+  flex: none;
   margin: 0;
 }
 
 @media (max-width: 759px) {
   .overture {
-    --tree: min(50svh, 150vw);
+    --tree: min(50svh, 150vw, calc(100svh - var(--debog) - 19rem));
     --em: 18.2vw;
     padding-top: 1.25rem;
   }

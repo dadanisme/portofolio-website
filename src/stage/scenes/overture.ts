@@ -22,11 +22,12 @@ export function create(root: HTMLElement): Scene {
   const { j: at } = letters[0].puppet.entry;
   let age = 0;
   let em = 0;
-  let measured = 0;
+  let measured = "";
 
-  function measure({ width }: Frame) {
-    if (width === measured) return;
-    measured = width;
+  function measure({ width, height }: Frame) {
+    const size = `${width} ${height}`;
+    if (size === measured) return;
+    measured = size;
     em = parseFloat(getComputedStyle(words[0]).fontSize);
   }
 
