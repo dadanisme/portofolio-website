@@ -1,10 +1,9 @@
 import { smooth, wobble } from "../math";
+import { extent } from "../puppets/extent";
+import { POSES } from "../puppets/poses";
 import { Puppet } from "../puppets/puppet";
 import type { Scene } from "../types";
 import { Eased, stay } from "./stay";
-
-/** Tip of the rod below the base plate, in the figures' own units. */
-const ROD = 95;
 
 /** The other projects stand planted in a row. The one you point at steps out. */
 export function create(root: HTMLElement): Scene {
@@ -12,8 +11,8 @@ export function create(root: HTMLElement): Scene {
     (mark) => {
       const puppet = new Puppet(mark.dataset.puppet!);
       const link = mark.closest("a") ?? mark;
-      const top = Object.values(puppet.entry.parts)[0].o[1];
-      return { mark, link, puppet, top, out: new Eased(), called: false };
+      puppet.turn(POSES[puppet.id] ?? {});
+      return { mark, link, puppet, out: new Eased(), called: false };
     }
   );
   const abort = new AbortController();
@@ -36,23 +35,24 @@ export function create(root: HTMLElement): Scene {
       const b = box(root);
       if (!b.near) return false;
       const { enter, leave } = stay(b, frame);
-      if (enter > 0) {
+      if (enter > 0 && !root.dataset.night) {
         mood.name = "dawn";
         mood.amount = 1;
       }
       const { time, still, height } = frame;
       const chosen = cast.find((c) => c.called);
-      cast.forEach(({ mark, puppet, top, out, called }, i) => {
+      cast.forEach(({ mark, puppet, out, called }, i) => {
         const m = box(mark);
         const view = Math.abs(m.y) - m.h / 2 < height / 2;
         puppet.hidden = !view || leave >= 1;
         out.to(called ? 1 : 0, 9, frame);
         if (!view) return;
-        const size = m.h / (ROD - top);
+        const { top, foot, width } = extent(puppet);
+        const size = Math.min(m.h / (foot - top), (m.w * 1.12) / width);
         const lift = out.value;
         puppet.scale = size * (1 + lift * 0.1);
         puppet.x = m.x;
-        puppet.y = m.y + m.h / 2 - ROD * size - lift * m.h * 0.07;
+        puppet.y = m.y + m.h / 2 - foot * size - lift * m.h * 0.07;
         puppet.z = 0.05 + (chosen && !called ? 0.09 : 0) * smooth(0, 1, enter);
         puppet.opacity = 1 - (chosen && !called ? 0.18 : 0);
         const sway = still ? 0 : wobble(time * 0.7, i * 1.7);

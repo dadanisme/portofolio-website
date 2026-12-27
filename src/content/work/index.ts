@@ -1,14 +1,17 @@
-import { clients } from "./clients";
+import { clients as companies } from "./clients";
 import { headliners } from "./headliners";
 import { more } from "./more";
 import { own } from "./own";
 import type { Work } from "./types";
 
 export type { Work, WorkLink } from "./types";
-export { headliners };
+export { headliners, own };
+
+/** Work for clients and communities. */
+export const clients: Work[] = [...companies, ...more];
 
 /** The twelve that stand planted in a row beside the main acts. */
-export const row: Work[] = [...own, ...clients, ...more];
+export const row: Work[] = [...own, ...clients];
 
 export const allWork: Work[] = [...headliners, ...row];
 

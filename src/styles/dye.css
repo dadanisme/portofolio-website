@@ -39,59 +39,6 @@
   outline-color: var(--color-lamp);
 }
 
-.reel-frame {
-  padding: 0.6rem;
-  background: var(--color-lamp);
-  outline: 2px dotted #5a3512;
-  outline-offset: -0.42rem;
-}
-.reel video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #0d1230;
-}
-.reel figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  align-items: center;
-  margin-top: 0.75rem;
-  padding: 0.35rem 0.75rem;
-  background: #101a45;
-}
-.reel .button {
-  min-width: 5.2rem;
-  background: var(--color-lamp);
-  border-color: var(--color-lamp);
-  color: var(--color-ink);
-}
-.reel .button:hover {
-  background: var(--color-gold);
-  border-color: var(--color-gold);
-}
-.reel ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.35rem;
-}
-.reel li button {
-  min-height: 2.75rem;
-  padding-inline: 0.6rem;
-  text-underline-offset: 0.35em;
-}
-.reel li button:hover {
-  text-decoration: underline;
-}
-.reel li button:active {
-  color: var(--color-gold);
-}
-.reel li button[aria-pressed="true"] {
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  color: var(--color-lamp);
-}
-
 [data-stage="off"] .dye {
   background: #101a45;
 }

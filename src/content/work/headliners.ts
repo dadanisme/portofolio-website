@@ -79,7 +79,7 @@ export const headliners: Work[] = [
     name: "Titik Malam",
     puppet: "satria",
     kind: "Game",
-    years: "December 2026, in the making",
+    years: "December 2026 to now",
     line: "A 2D adventure game in which the whole world is drawn in batik.",
     front: [
       "A metroidvania in which the whole world is batik. Every area is drawn in a motif of its own: stars, rain, scales, clouds. You run, jump and fight your way through 133 rooms.",
@@ -92,11 +92,11 @@ export const headliners: Work[] = [
     ],
     behind: [
       "The first commit is from the night of 25 December 2026. Two days later there were more than a hundred. I say what the game should be. AI agents write the code, and even the pictures and the music come out of scripts: there is not one recording in it.",
-      "Not everything is ours: the engine is Godot, and the letters are Alegreya and Fondamento. I have not finished the game myself, so this page gives nothing of the story away.",
+      "Not everything is ours: the engine is Godot, and the letters are Alegreya and Fondamento. A script plays the game in the clips. I have not finished it myself, so this page gives nothing of the story away.",
     ],
     facts: [
       ["My part", "Direction"],
-      ["State", "In the making, no public download yet"],
+      ["State", "Version 1.5, free for Mac and Windows"],
       ["Built with", "Godot 4.8, art and sound made by scripts"],
       ["Language", "Indonesian"],
     ],

@@ -42,7 +42,6 @@ export function Turntable({ children }: { children: ReactNode }) {
         onPointerUp={up}
         onPointerCancel={up}
       />
-      {children}
       {staged && (
         <label className="turntable-dial">
           <span>Turn the islands</span>
@@ -55,6 +54,7 @@ export function Turntable({ children }: { children: ReactNode }) {
           />
         </label>
       )}
+      {children}
     </div>
   );
 }

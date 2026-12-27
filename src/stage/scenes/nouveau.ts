@@ -2,7 +2,8 @@ import { lerp, smooth, spring, wobble } from "../math";
 import { POSES, TALL } from "../puppets/poses";
 import { Puppet } from "../puppets/puppet";
 import type { Scene, SceneContext } from "../types";
-import { arrive, stay, Turn } from "./stay";
+import { arrive, stay } from "./stay";
+import { Turn } from "./walk";
 
 const GOODS = ["struk", "koin", "surat", "padi", "ponsel"];
 const PERIOD = 1.25;

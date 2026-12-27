@@ -80,7 +80,7 @@ export function create(root: HTMLElement): Scene {
       const { height, width, unit } = frame;
       const arena: Arena = {
         ground: b.y + b.h / 2 - unit * (frame.narrow ? 0.17 : 0.09),
-        size: Math.min(height * 0.47, width * 0.66),
+        size: Math.min(height * 0.47, width * 0.58),
         left: -width * 0.42,
         right: width * 0.24,
       };
@@ -88,7 +88,7 @@ export function create(root: HTMLElement): Scene {
       if (wanted === "stop" || (here < 0.4 && fight.phase === "play"))
         fight.stop();
       wanted = null;
-      const show = smooth(0.3, 0.9, enter) * (1 - smooth(0.1, 0.7, leave));
+      const show = smooth(0.3, 0.9, enter) * (1 - smooth(0.4, 0.95, leave));
       mood.name = "storm";
       mood.amount = show;
       spot.y = arena.ground - arena.size * 0.6;

@@ -1,0 +1,91 @@
+/* Clips of the game in a batik-stitched frame, with a strip of buttons. */
+.reel-frame {
+  padding: 0.6rem;
+  background: var(--color-lamp);
+  outline: 2px dotted #5a3512;
+  outline-offset: -0.42rem;
+}
+.reel video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0d1230;
+}
+.reel figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin-top: 0.75rem;
+  padding: 0.35rem 0.75rem;
+  background: #101a45;
+  color: var(--color-chalk);
+}
+.reel .button {
+  min-width: 5.2rem;
+  background: var(--color-lamp);
+  border-color: var(--color-lamp);
+  color: var(--color-ink);
+}
+.reel .button:hover {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+}
+.reel ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.35rem;
+}
+.reel li button {
+  min-height: 2.75rem;
+  padding-inline: 0.6rem;
+  text-underline-offset: 0.35em;
+}
+.reel li button:hover {
+  text-decoration: underline;
+}
+.reel li button:active {
+  color: var(--color-gold);
+}
+.reel li button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  color: var(--color-lamp);
+}
+.reel :focus-visible {
+  outline-color: var(--color-lamp);
+}
+
+/* The download of the game: one column per system. */
+.download {
+  display: grid;
+  gap: 2.5rem;
+  padding: 3rem var(--gutter) 4rem;
+}
+.download-words h2 {
+  margin-bottom: 0.35em;
+}
+.download-words p {
+  max-width: var(--measure);
+}
+.download h3 {
+  font-size: 1.7rem;
+}
+.download .button {
+  margin: 0.75rem 0 1rem;
+}
+.download ol {
+  margin-top: 0.85em;
+  padding-left: 1.4rem;
+  list-style: decimal;
+}
+.download ol li {
+  padding: 0.2rem 0 0.2rem 0.3rem;
+}
+@media (min-width: 1000px) {
+  .download {
+    grid-template-columns: 1.1fr 1fr 1fr;
+    gap: 3.5rem;
+    padding-block: 5rem;
+  }
+}

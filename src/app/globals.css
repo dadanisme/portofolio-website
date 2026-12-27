@@ -8,10 +8,13 @@
 @import "../styles/battle.css";
 @import "../styles/dye.css";
 @import "../styles/realm.css";
+@import "../styles/reel.css";
 @import "../styles/row.css";
-@import "../styles/closing.css";
 @import "../styles/career.css";
-@import "../styles/pages.css";
+@import "../styles/closing.css";
+@import "../styles/work.css";
+@import "../styles/cast.css";
+@import "../styles/programme.css";
 
 @theme {
   --color-lamp: #fff0c8;

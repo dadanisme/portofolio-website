@@ -1,25 +1,12 @@
-/* The kingdom: nothing hangs in front of it but one panel of words. */
+/* The kingdom. The islands stand behind the page; the words pass over them. */
 .realm {
   position: relative;
-  height: 230svh;
-}
-.realm-hold {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  overflow: clip;
 }
 .realm-still {
   display: none;
 }
 .turntable {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: end;
-  align-items: start;
-  gap: 0.75rem;
-  padding: 1.5rem var(--gutter) calc(var(--debog) + 1.5rem);
+  padding: calc(100svh - var(--debog) - 4.25rem) var(--gutter) 55svh;
 }
 .turntable-area {
   position: absolute;
@@ -38,7 +25,8 @@
   color: var(--color-chalk);
 }
 .realm-words {
-  padding: 1.5rem 1.75rem 1.1rem;
+  margin-top: 1.25rem;
+  padding: 1.1rem 1.25rem 0.8rem;
 }
 .realm-words h2 {
   color: var(--color-gold);
@@ -59,9 +47,8 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  width: 100%;
   min-height: 3rem;
-  padding: 0.4rem 1.75rem;
+  padding: 0.4rem 1.25rem;
 }
 .turntable-dial span {
   white-space: nowrap;
@@ -73,39 +60,61 @@
   accent-color: var(--color-gold);
 }
 
-[data-stage="off"] .realm {
-  height: auto;
+@media (min-width: 900px) and (min-height: 600px) {
+  .realm {
+    height: 230svh;
+  }
+  .realm-hold {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+  }
+  .turntable {
+    height: 100%;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    flex-direction: row-reverse;
+    gap: 2rem;
+    padding: 1.5rem var(--gutter) calc(var(--debog) + 1.5rem);
+  }
+  .turntable-dial {
+    width: 24rem;
+  }
+  .realm-words {
+    margin: 0;
+    padding: 1.5rem 1.75rem 1.1rem;
+  }
 }
+
+/* Without the stage a painted view stands in for the islands. */
+[data-stage="off"] .realm,
 [data-stage="off"] .realm-hold {
   position: relative;
   height: auto;
-  min-height: 100svh;
 }
 [data-stage="off"] .realm-still {
   display: block;
   position: absolute;
   inset: 0;
 }
+[data-stage="off"] .realm-still picture {
+  display: contents;
+}
 [data-stage="off"] .realm-still img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-[data-stage="off"] .realm-still picture {
-  display: contents;
-}
 [data-stage="off"] .turntable {
   min-height: 100svh;
+  padding-block: 1.5rem calc(var(--debog) + 1.5rem);
+  display: flex;
+  align-items: end;
+  justify-content: start;
+  flex-direction: row;
 }
 [data-stage="off"] .turntable-area {
   display: none;
-}
-
-@media (max-width: 759px) {
-  .realm-words {
-    padding: 1.1rem 1.25rem 0.8rem;
-  }
-  .turntable-dial {
-    padding-inline: 1.25rem;
-  }
 }

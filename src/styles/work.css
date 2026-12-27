@@ -1,0 +1,181 @@
+/* A project page: the character in front, real screens, then the back side. */
+.work-front {
+  display: grid;
+  gap: 1rem;
+  padding: 1.75rem var(--gutter) 3rem;
+}
+.work-title h1 {
+  font-size: clamp(2.9rem, 1.6rem + 5.4vw, 6.4rem);
+  line-height: 1.04;
+}
+.work-title p {
+  margin-top: 1.1em;
+  font-weight: 700;
+}
+.work-figure {
+  height: 46svh;
+}
+.work-words {
+  max-width: var(--measure);
+}
+.work-words .actions {
+  margin-top: 1.4rem;
+}
+
+.work-reel {
+  padding: 1rem var(--gutter) 3rem;
+}
+
+.plate {
+  padding: 0.5rem;
+  background: var(--color-ink);
+  border-radius: 2px;
+}
+.plate img {
+  display: block;
+  width: 100%;
+}
+.screens {
+  padding: 2rem var(--gutter) 3rem;
+}
+.screens-wide {
+  display: grid;
+  gap: 1.25rem;
+}
+.plate-phone {
+  width: min(62vw, 16rem);
+  margin-inline: auto;
+}
+.screens-phones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 0.75rem;
+}
+.screens-phones .screen::after {
+  display: none;
+}
+.screens-phones + .screens-wide {
+  margin-top: 2.5rem;
+}
+
+.does {
+  display: grid;
+  gap: 1.25rem;
+  padding: 3rem var(--gutter) 5rem;
+}
+.does li {
+  padding: 0.75rem 0;
+  font-size: 1.12em;
+  line-height: 1.4;
+  border-top: 2px solid var(--color-ink);
+}
+.does li:last-child {
+  border-bottom: 2px solid var(--color-ink);
+}
+
+.made {
+  padding: 130svh var(--gutter) calc(var(--debog) + 3rem);
+}
+.made-words {
+  max-width: 31rem;
+  padding: 1.5rem 1.25rem;
+  background: rgb(20 8 5 / 0.88);
+  color: var(--color-chalk);
+}
+.made-words h2 {
+  color: var(--color-gold);
+  font-size: clamp(2rem, 1.4rem + 2vw, 3.1rem);
+  margin-bottom: 0.45em;
+}
+.made dl {
+  margin: 1.5rem 0;
+}
+.made dl > div {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid #6d4a22;
+}
+.made dt {
+  color: var(--color-gold);
+}
+.made-note {
+  font-size: 1rem;
+  color: #dcc49a;
+}
+.made-next {
+  margin-top: 1.5rem;
+}
+.made .link:active {
+  color: var(--color-gold);
+}
+.made :focus-visible {
+  outline-color: var(--color-gold);
+}
+[data-stage="off"] .made {
+  padding-top: 3rem;
+  background: var(--color-house);
+}
+
+@media (min-width: 900px) and (min-height: 600px) {
+  .work-front {
+    min-height: 100svh;
+    grid-template: auto 1fr / minmax(24rem, 1.1fr) 1fr;
+    gap: 1.5rem clamp(2rem, 5vw, 5rem);
+    align-items: end;
+    align-content: center;
+    padding-block: 2.5rem 0;
+    padding-bottom: var(--debog);
+  }
+  .work-title {
+    padding-top: 14svh;
+  }
+  .work-words {
+    align-self: start;
+    padding-bottom: 2rem;
+  }
+  .work-figure {
+    grid-area: 1 / 2 / 3 / 3;
+    height: 80svh;
+    margin-bottom: 1svh;
+  }
+  .screens-wide {
+    gap: 3.5rem;
+  }
+  .screens-wide .plate {
+    width: 74%;
+  }
+  .screens-wide .plate:nth-child(even) {
+    margin-left: auto;
+  }
+  .screens-wide .plate-phone {
+    width: 17rem;
+  }
+  .screens-phones {
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    gap: clamp(1rem, 2.4vw, 2.5rem);
+    padding-bottom: 22svh;
+  }
+  .screens-phones .screen {
+    width: min(19vw, 17.5rem);
+    --rod: 22svh;
+  }
+  .screens-phones .screen::after {
+    display: block;
+  }
+  .screens-phones .screen:nth-child(even) {
+    margin-bottom: 9svh;
+    --rod: 31svh;
+  }
+  .does {
+    grid-template-columns: 1fr 1.6fr;
+    gap: 3rem;
+    padding-block: 5rem;
+  }
+  .made-words {
+    padding: 2rem 2.25rem;
+  }
+}

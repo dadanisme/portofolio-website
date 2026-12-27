@@ -1,0 +1,156 @@
+/* The CV as the leaflet you get at the door: paper on the lit cloth. */
+.programme {
+  display: grid;
+  gap: 2rem;
+  padding: 1.25rem var(--gutter) calc(var(--debog) + 3rem);
+}
+.programme-side {
+  order: -1;
+}
+.programme-tree {
+  display: none;
+}
+.programme-sheet {
+  max-width: 54rem;
+  padding: clamp(1.25rem, 3.4vw, 3.5rem);
+  background: #fdf3da;
+  border-radius: 2px;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.programme h1 {
+  font-size: clamp(2.3rem, 1.5rem + 3.4vw, 4.2rem);
+}
+.programme-role {
+  margin-top: 0.4em;
+  font-size: 1.15em;
+  font-weight: 700;
+}
+.programme address {
+  margin-top: 0.6rem;
+  font-style: normal;
+}
+.programme a:not(.button) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.programme a:not(.button):hover {
+  text-decoration-thickness: 3px;
+}
+.programme a:not(.button):active {
+  color: var(--color-hem);
+}
+.programme h2 {
+  margin: 2.5rem 0 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 3px solid var(--color-hem);
+  font-size: 1.7rem;
+}
+.programme h3 {
+  font-family: var(--font-text);
+  font-size: 1.1em;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.posts {
+  display: grid;
+  gap: 1.4rem;
+}
+.posts ul {
+  margin-top: 0.35rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+.posts-when {
+  font-variant-numeric: tabular-nums;
+}
+.programme dl > div {
+  padding: 0.4rem 0;
+}
+.programme dt {
+  font-weight: 700;
+}
+
+@media (min-width: 700px) {
+  .posts > li,
+  .programme dl > div {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 1.5rem;
+  }
+  .programme dl > div {
+    align-items: baseline;
+  }
+}
+@media (min-width: 1100px) and (min-height: 600px) {
+  .programme {
+    grid-template-columns: minmax(0, 54rem) 1fr;
+    gap: 3rem;
+    padding-top: 2.5rem;
+  }
+  .programme-side {
+    order: 0;
+    position: sticky;
+    top: 2.5rem;
+    height: calc(100svh - 2.5rem - var(--debog));
+    display: grid;
+    grid-template-rows: auto 1fr;
+    justify-items: center;
+    gap: 2rem;
+  }
+  .programme-tree {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 15mm;
+  }
+  html,
+  body {
+    background: none;
+    font-size: 9.6pt;
+    line-height: 1.38;
+  }
+  .stage,
+  .skip,
+  .debog,
+  .programme-side {
+    display: none !important;
+  }
+  .programme,
+  .programme-sheet {
+    display: block;
+    max-width: none;
+    padding: 0;
+    background: none;
+    font-size: inherit;
+  }
+  .programme h1 {
+    font-size: 23pt;
+  }
+  .programme h2 {
+    margin: 11pt 0 4pt;
+    padding-top: 5pt;
+    font-size: 13pt;
+    border-top-width: 1pt;
+    break-after: avoid;
+  }
+  .posts {
+    gap: 6pt;
+  }
+  .posts > li,
+  .programme dl > div {
+    display: grid;
+    grid-template-columns: 34mm 1fr;
+    gap: 5mm;
+    break-inside: avoid;
+  }
+  .programme dl > div {
+    padding: 1.5pt 0;
+  }
+}

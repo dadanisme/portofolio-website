@@ -3,7 +3,8 @@ import { POSES, TALL } from "../puppets/poses";
 import { Puppet } from "../puppets/puppet";
 import type { Frame, Scene } from "../types";
 import { Speech } from "./speech";
-import { arrive, Eased, stay, Turn } from "./stay";
+import { arrive, Eased, stay } from "./stay";
+import { Turn } from "./walk";
 
 const LEAVES = ["w1", "w2", "w3", "w4", "w5"];
 /** The teacher's lips, in the figure's own units. */

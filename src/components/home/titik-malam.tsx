@@ -26,9 +26,14 @@ export function TitikMalam() {
               <li key={line}>{line}</li>
             ))}
           </ul>
-          <Link className="link" href="/projects/titik-malam">
-            More about the game
-          </Link>
+          <p className="actions">
+            <Link className="button" href="/projects/titik-malam#play">
+              Get the game
+            </Link>
+            <Link className="link" href="/projects/titik-malam">
+              More about it
+            </Link>
+          </p>
         </div>
         <Reel takes={takes} name={work.name} />
       </div>

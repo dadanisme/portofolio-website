@@ -6,11 +6,15 @@ import { Eased, stay } from "./stay";
 
 const MODELS = ["/kingdom/kingdom-lite.vox", "/kingdom/kingdom-full.vox"];
 
+/** Wide views hold the words beside the islands; others scroll them past. */
+const BESIDE = "(min-width: 900px) and (min-height: 600px)";
+
 /** The cloth rises and the real blocks stand behind it, at sunrise. */
 export function create(root: HTMLElement, stage: Stage): Scene {
   let pass: KingdomPass | null = null;
   const yaw = new Eased(-0.45);
   const near = new Eased(0);
+  const beside = window.matchMedia(BESIDE);
 
   function wake({ width }: Frame) {
     if (pass) return;
@@ -30,7 +34,7 @@ export function create(root: HTMLElement, stage: Stage): Scene {
       wake(frame);
       const { enter, t, leave } = stay(b, frame);
       if (enter <= 0) return true;
-      const { height, narrow, still, time } = frame;
+      const { width, height, still, time } = frame;
       lift.value = leave > 0 ? -(1 - leave) * height : enter * height;
       mood.name = "dawn";
       mood.amount = smooth(0.2, 0.5, t);
@@ -39,16 +43,15 @@ export function create(root: HTMLElement, stage: Stage): Scene {
       yaw.to(lerp(-0.42, 0.16, t) + drift + asked, 5, frame);
       near.to(smooth(-0.2, 0.7, t), 5, frame);
       const dawn = lerp(0.08, 1, smooth(0, 0.8, t));
-      backdrop.draw = (width, tall) =>
+      const far = Math.max(1, (0.85 * height) / width);
+      backdrop.draw = (across, down) =>
         pass?.draw({
-          ...{ width, height: tall, dawn, time, yaw: yaw.value },
-          pitch: narrow ? 0.26 : lerp(0.32, 0.23, near.value),
-          distance: narrow
-            ? lerp(2500, 2050, near.value)
-            : lerp(1400, 980, near.value),
-          centre: narrow ? [10, 110, 0] : [40, 78, 10],
-          shiftX: narrow ? 0 : 0.3,
-          shiftY: narrow ? 0.34 : 0.02,
+          ...{ width: across, height: down, dawn, time, yaw: yaw.value },
+          pitch: lerp(0.32, 0.23, near.value) + (far - 1) * 0.22,
+          distance: far * lerp(1400, 980, near.value),
+          centre: [40, 78, 10],
+          shiftX: beside.matches ? 0.3 : 0,
+          shiftY: 0.02,
         });
       return true;
     },

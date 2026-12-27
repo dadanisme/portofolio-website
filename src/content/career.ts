@@ -29,7 +29,7 @@ export const posts: Post[] = [
     notes: [
       "Team lead since September 2025: five engineers in several countries, reporting to the CEO on roadmap and delivery.",
       "Introduced AI-assisted development and set the team's practice for writing and reviewing code with agents.",
-      "Developer from January 2023: a TypeScript platform with more than 300 users and millions of records, over 50 cloud functions, 8 systems that read documents and 25 bots that collect data.",
+      "Developer from January 2023: a TypeScript platform, its cloud functions, systems that read documents with AI and bots that collect data.",
       "Reviewed about 240 pull requests in one year.",
     ],
   },
