@@ -24,8 +24,8 @@ export class Director {
     );
   }
 
-  static open(canvas: HTMLCanvasElement) {
-    const stage = boot(canvas);
+  static async open(canvas: HTMLCanvasElement) {
+    const stage = await boot(canvas);
     return stage && new Director(stage);
   }
 

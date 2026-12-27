@@ -56,7 +56,7 @@ export class KingdomPass {
 
   draw(o: KingdomView) {
     const { gl, model } = this;
-    if (!model) return;
+    if (!model || !this.sky.ready() || !this.voxels.ready()) return;
     const camera = orbit(o, model.radius * 1.6 + model.height);
     const { eye, right, up, fwd, lens, horizon } = camera;
     const level = SEA * model.voxel;

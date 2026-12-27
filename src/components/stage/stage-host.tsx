@@ -27,8 +27,10 @@ export function StageHost() {
       if (root.dataset.stage === "off") return;
       const { Director } = await import("@/stage/director");
       if (cancelled || !canvas.current) return;
-      director.current = Director.open(canvas.current);
-      if (!director.current) return announce("off");
+      const opened = await Director.open(canvas.current);
+      if (cancelled) return opened?.close();
+      if (!opened) return announce("off");
+      director.current = opened;
       applyStill();
       await director.current.scan();
       if (!cancelled) announce("on");

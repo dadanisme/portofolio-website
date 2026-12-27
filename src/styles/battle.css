@@ -97,3 +97,10 @@
     padding: 0.7rem 1rem 0.9rem;
   }
 }
+@media (max-height: 500px) {
+  .battle-foe {
+    top: 0.75rem;
+    max-width: 20rem;
+    padding: 0.4rem 1rem 0.6rem;
+  }
+}

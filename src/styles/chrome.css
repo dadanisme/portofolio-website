@@ -103,3 +103,16 @@
     padding-inline: 0.3rem;
   }
 }
+@media (max-width: 389px) {
+  .debog-row,
+  .debog ul {
+    gap: 0;
+  }
+  .debog-row {
+    padding-inline: 0.15rem;
+  }
+  .debog a {
+    font-size: clamp(0.84rem, 4vw, 0.9375rem);
+    padding-inline: 0.25rem;
+  }
+}

@@ -1,5 +1,6 @@
 import { createProgram, type Program } from "../gl/program";
-import { loadTexture, noiseTexture, type Texture } from "../gl/texture";
+import { noiseTexture } from "../gl/noise";
+import { loadTexture, type Texture } from "../gl/texture";
 import type { Lamp } from "../lamp";
 import { clothFrag, clothVert } from "../shaders/cloth";
 import type { Dye, Spot } from "../types";
