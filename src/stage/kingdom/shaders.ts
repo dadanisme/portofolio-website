@@ -16,6 +16,7 @@ vec3 horizonColour(vec3 dir) {
 
 export const VOXEL_VERT = `${HEAD}
 ${AIR}
+in ivec2 a_corner;
 in ivec3 a_cell;
 in uvec4 a_quad;
 in uint a_ao;
@@ -39,7 +40,7 @@ void main() {
 
   int ao[4] = int[4](int(a_ao) & 3, (int(a_ao) >> 2) & 3, (int(a_ao) >> 4) & 3, (int(a_ao) >> 6) & 3);
   bool flip = ao[0] + ao[2] < ao[1] + ao[3];
-  ivec2 corner = ivec2(gl_VertexID & 1, gl_VertexID >> 1);
+  ivec2 corner = a_corner;
   if (flip) corner = ivec2(1 - corner.y, corner.x);
   int which = corner.y == 0 ? corner.x : 3 - corner.x;
 

@@ -39,14 +39,28 @@ function texture(
   return handle;
 }
 
+/**
+ * The four corners of a quad as attribute 0, once per vertex. Without that
+ * slot some desktop drivers copy every buffer before they draw.
+ */
+export function attachCorners(gl: WebGL2RenderingContext, buffer: WebGLBuffer) {
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  const corners = new Int8Array([0, 0, 1, 0, 0, 1, 1, 1]);
+  gl.bufferData(gl.ARRAY_BUFFER, corners, gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribIPointer(0, 2, gl.BYTE, 2, 0);
+}
+
 /** One instance per quad plus the palette and the sea map. */
 export function uploadKingdom(
   gl: WebGL2RenderingContext,
-  model: KingdomModel
+  model: KingdomModel,
+  corners: WebGLBuffer
 ): KingdomMesh {
   const vao = gl.createVertexArray()!;
   const buffer = gl.createBuffer()!;
   gl.bindVertexArray(vao);
+  attachCorners(gl, corners);
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
   gl.bufferData(gl.ARRAY_BUFFER, model.quads, gl.STATIC_DRAW);
   const attribute = (i: number, size: number, type: number, offset: number) => {
@@ -54,9 +68,9 @@ export function uploadKingdom(
     gl.vertexAttribIPointer(i, size, type, 12, offset);
     gl.vertexAttribDivisor(i, 1);
   };
-  attribute(0, 3, gl.SHORT, 0);
-  attribute(1, 4, gl.UNSIGNED_BYTE, 6);
-  attribute(2, 1, gl.UNSIGNED_BYTE, 10);
+  attribute(1, 3, gl.SHORT, 0);
+  attribute(2, 4, gl.UNSIGNED_BYTE, 6);
+  attribute(3, 1, gl.UNSIGNED_BYTE, 10);
   gl.bindVertexArray(null);
 
   const colours: [number, number] = [model.palette.length / 4, 1];

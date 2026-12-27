@@ -1,6 +1,6 @@
 import { createProgram, type Program } from "../gl/program";
 import { orbit, type KingdomView } from "./camera";
-import { uploadKingdom, type KingdomMesh } from "./upload";
+import { attachCorners, uploadKingdom, type KingdomMesh } from "./upload";
 import { decodeKingdom, type KingdomModel } from "./decode";
 import { SUN, VOXEL_FRAG, VOXEL_VERT } from "./shaders";
 import { SKY_FRAG, SKY_VERT } from "./sky";
@@ -13,19 +13,25 @@ export type { KingdomView };
 export class KingdomPass {
   private readonly sky: Program;
   private readonly voxels: Program;
-  private readonly empty: WebGLVertexArrayObject;
+  private readonly corners: WebGLBuffer;
+  private readonly plane: WebGLVertexArrayObject;
   private mesh: KingdomMesh | null = null;
   private model: KingdomModel | null = null;
   private gone = false;
 
   constructor(private readonly gl: WebGL2RenderingContext) {
-    this.sky = createProgram(gl, SKY_VERT, SKY_FRAG, []);
+    this.sky = createProgram(gl, SKY_VERT, SKY_FRAG, ["a_corner"]);
     this.voxels = createProgram(gl, VOXEL_VERT, VOXEL_FRAG, [
+      "a_corner",
       "a_cell",
       "a_quad",
       "a_ao",
     ]);
-    this.empty = gl.createVertexArray()!;
+    this.corners = gl.createBuffer()!;
+    this.plane = gl.createVertexArray()!;
+    gl.bindVertexArray(this.plane);
+    attachCorners(gl, this.corners);
+    gl.bindVertexArray(null);
   }
 
   get ready() {
@@ -44,7 +50,7 @@ export class KingdomPass {
     const model = decodeKingdom(await new Response(plain).arrayBuffer());
     if (this.gone) return;
     this.release();
-    this.mesh = uploadKingdom(this.gl, model);
+    this.mesh = uploadKingdom(this.gl, model, this.corners);
     this.model = model;
   }
 
@@ -72,8 +78,8 @@ export class KingdomPass {
     gl.uniform1i(sky("u_coast"), 0);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, this.mesh!.coast);
-    gl.bindVertexArray(this.empty);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.bindVertexArray(this.plane);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
     gl.enable(gl.DEPTH_TEST);
     gl.depthMask(true);
@@ -121,7 +127,8 @@ export class KingdomPass {
   dispose() {
     this.gone = true;
     this.release();
-    this.gl.deleteVertexArray(this.empty);
+    this.gl.deleteVertexArray(this.plane);
+    this.gl.deleteBuffer(this.corners);
     this.gl.deleteProgram(this.sky.handle);
     this.gl.deleteProgram(this.voxels.handle);
   }

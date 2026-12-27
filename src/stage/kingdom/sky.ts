@@ -2,9 +2,10 @@ import { HEAD } from "../shaders/common";
 import { AIR } from "./shaders";
 
 export const SKY_VERT = `${HEAD}
+in ivec2 a_corner;
 out vec2 v_ndc;
 void main() {
-  v_ndc = vec2(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0);
+  v_ndc = vec2(a_corner * 2 - 1);
   gl_Position = vec4(v_ndc, 0.0, 1.0);
 }
 `;
