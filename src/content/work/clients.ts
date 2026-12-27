@@ -62,11 +62,7 @@ export const clients: Work[] = [
     front: [
       "An online school for the food industry: classes, bootcamps and workshops, some recorded and some live.",
     ],
-    does: [
-      "Browse and buy courses",
-      "Join a class live",
-      "Apply to teach",
-    ],
+    does: ["Browse and buy courses", "Join a class live", "Apply to teach"],
     behind: [
       "I built the learning platform in 2023 with one other developer, and the website of the parent company after it.",
     ],

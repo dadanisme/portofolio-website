@@ -3,7 +3,10 @@ import type { Mixer } from "./mixer";
 import { playBeat } from "./parts";
 import type { Act } from "./types";
 
-export function createConductor(mixer: Mixer, random: () => number = Math.random) {
+export function createConductor(
+  mixer: Mixer,
+  random: () => number = Math.random
+) {
   const composer = createComposer(random);
   const balungan: number[] = [];
   /* Enter eight beats before a gong, as a short opening. */
@@ -14,7 +17,8 @@ export function createConductor(mixer: Mixer, random: () => number = Math.random
   let intensity = 0;
 
   const refill = (): void => {
-    while (balungan.length < 8) balungan.push(...composer.next(act, (beats + balungan.length) / 4));
+    while (balungan.length < 8)
+      balungan.push(...composer.next(act, (beats + balungan.length) / 4));
   };
 
   return {
@@ -36,12 +40,21 @@ export function createConductor(mixer: Mixer, random: () => number = Math.random
         const beat = 60 / ((act === 3 ? 44 : 47) + 13 * intensity);
         refill();
         playBeat(
-          { index: beats % 32, gongan: Math.floor(beats / 32), act, intensity, balungan },
+          {
+            index: beats % 32,
+            gongan: Math.floor(beats / 32),
+            act,
+            intensity,
+            balungan,
+          },
           (name, offset, note) => {
             const jitter = (random() - 0.5) * 0.018;
             const gain = note.gain * (0.88 + random() * 0.24);
-            mixer.play(name, Math.max(time, time + offset * beat + jitter), { ...note, gain });
-          },
+            mixer.play(name, Math.max(time, time + offset * beat + jitter), {
+              ...note,
+              gain,
+            });
+          }
         );
         balungan.shift();
         beats++;

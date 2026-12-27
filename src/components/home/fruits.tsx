@@ -5,7 +5,11 @@ import { fruits, TREE } from "@/content/fruits";
 /** The tree is also a map: every fruit opens the project it stands for. */
 export function Fruits() {
   return (
-    <nav className="fruits" data-part="fruits" aria-label="Projects on the tree">
+    <nav
+      className="fruits"
+      data-part="fruits"
+      aria-label="Projects on the tree"
+    >
       <ul>
         {fruits.map(({ label, href, x, y }) => (
           <li

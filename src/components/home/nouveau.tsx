@@ -1,4 +1,5 @@
 import { Picture } from "@/components/media/picture";
+import { Still } from "@/components/media/still";
 import { Sides } from "@/components/stage/sides";
 import { workBySlug } from "@/content/work";
 
@@ -28,7 +29,9 @@ export function Nouveau() {
           </Sides>
         </div>
         <div className="act-set">
-          <div className="mark mark-boar" data-part="boar" />
+          <div className="mark mark-boar" data-part="boar">
+            <Still puppet="celeng" />
+          </div>
           <div className="screens">
             <figure className="screen screen-phone">
               <Picture
@@ -45,7 +48,9 @@ export function Nouveau() {
               />
             </figure>
           </div>
-          <div className="mark mark-family" data-part="family" />
+          <div className="mark mark-family" data-part="family">
+            <Still puppet="keluarga" />
+          </div>
         </div>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import { Still } from "@/components/media/still";
 import { site } from "@/content/site";
 
 const LINKS = [
@@ -14,7 +15,9 @@ export function Closing() {
       data-scene="closing"
       aria-labelledby="contact-title"
     >
-      <div className="closing-tree" data-part="tree" aria-hidden="true" />
+      <div className="closing-tree" data-part="tree">
+        <Still puppet="kayon" />
+      </div>
       <div className="closing-words" data-read>
         <h2 id="contact-title">It is morning. Shall we talk?</h2>
         <p>

@@ -34,7 +34,10 @@ export const headliners: Work[] = [
         label: "Ogmo for iPhone",
         href: "https://apps.apple.com/app/id6755096384",
       },
-      { label: "Ogmo for Mac", href: "https://apps.apple.com/app/id6787669995" },
+      {
+        label: "Ogmo for Mac",
+        href: "https://apps.apple.com/app/id6787669995",
+      },
     ],
     media: ["main", "translate", "summary", "library", "mac-live"],
   },
@@ -130,7 +133,14 @@ export const headliners: Work[] = [
       ["Volcano and prison", "About 945,000 and 218,000 blocks"],
     ],
     links: [],
-    media: ["main", "airship", "great-tree", "volcano", "island-prison", "night-market"],
+    media: [
+      "main",
+      "airship",
+      "great-tree",
+      "volcano",
+      "island-prison",
+      "night-market",
+    ],
     note: "Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.",
   },
 ];

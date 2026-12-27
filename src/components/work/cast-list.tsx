@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Still } from "@/components/media/still";
 import type { Work } from "@/content/work";
 
 interface CastListProps {
@@ -13,7 +14,9 @@ export function CastList({ works, lead }: CastListProps) {
       {works.map(({ slug, name, puppet, kind, years, line }) => (
         <li key={slug}>
           <Link href={`/projects/${slug}`}>
-            <span className="cast-mark" data-puppet={puppet} />
+            <span className="cast-mark" data-puppet={puppet}>
+              <Still puppet={puppet} />
+            </span>
             <span>
               <span className="cast-name">{name}</span>
               <span className="cast-line">{line}</span>

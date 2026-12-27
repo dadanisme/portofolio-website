@@ -62,7 +62,9 @@ export const posts: Post[] = [
     place: "Jakarta, remote",
     when: "Jan to Dec 2025",
     line: "Research on Indonesian language models.",
-    notes: ["Applied research on language and computer vision for real products."],
+    notes: [
+      "Applied research on language and computer vision for real products.",
+    ],
   },
   {
     where: "Apple Developer Academy @BINUS",

@@ -9,7 +9,8 @@ export const smooth = (a: number, b: number, v: number) => {
 };
 export const damp = (a: number, b: number, rate: number, dt: number) =>
   lerp(a, b, 1 - Math.exp(-rate * dt));
-export const outBack = (t: number) => 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2;
+export const outBack = (t: number) =>
+  1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2;
 
 /** Smooth, repeatable wobble in -1..1. */
 export function wobble(t: number, seed = 0) {

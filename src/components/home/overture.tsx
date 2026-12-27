@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Still } from "@/components/media/still";
 import { troupeSize } from "@/content/site";
 import { Fruits } from "./fruits";
 
@@ -10,7 +11,9 @@ export function Overture() {
           Ram
           <i data-part="peg" />
         </span>
-        <span className="tree" data-part="tree" aria-hidden="true" />
+        <span className="tree" data-part="tree">
+          <Still puppet="kayon" first />
+        </span>
         <span className="word" data-part="word">
           dan
           <i data-part="peg" />

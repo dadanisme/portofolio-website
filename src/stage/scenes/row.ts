@@ -57,7 +57,9 @@ export function create(root: HTMLElement): Scene {
         puppet.opacity = 1 - (chosen && !called ? 0.18 : 0);
         const sway = still ? 0 : wobble(time * 0.7, i * 1.7);
         puppet.rotation = sway * (0.008 + lift * 0.02);
-        puppet.yaw = still ? 0 : wobble(time * 0.5, i) * 0.1 + lift * sway * 0.4;
+        puppet.yaw = still
+          ? 0
+          : wobble(time * 0.5, i) * 0.1 + lift * sway * 0.4;
         if (called) Object.assign(spot, { x: m.x, y: m.y, radius: m.h * 0.8 });
       });
       spot.strength = chosen ? 0.5 : 0;

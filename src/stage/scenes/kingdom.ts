@@ -62,6 +62,7 @@ export function create(root: HTMLElement, stage: Stage): Scene {
 }
 
 function saveData() {
-  const link = (navigator as { connection?: { saveData?: boolean } }).connection;
+  const link = (navigator as { connection?: { saveData?: boolean } })
+    .connection;
   return link?.saveData === true;
 }

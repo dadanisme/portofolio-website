@@ -14,9 +14,7 @@ export function WorkScreens({ work }: { work: Work }) {
   if (!work.media.length) return null;
   return (
     <section className="screens" aria-label="Pictures">
-      {phones.length > 1 && (
-        <Phones folder={folder} names={phones} />
-      )}
+      {phones.length > 1 && <Phones folder={folder} names={phones} />}
       {wide.length > 0 && (
         <ul className="screens-wide">
           {wide.map((name) => (

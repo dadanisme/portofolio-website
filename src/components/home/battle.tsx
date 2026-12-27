@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Still } from "@/components/media/still";
 import { useStage } from "@/components/stage/use-stage";
 import type { BattleState } from "@/stage/battle/kinds";
 import { BattleBoard } from "./battle-board";
@@ -67,9 +68,17 @@ export function Battle() {
         )}
         {!staged && (
           <p className="quiet">
-            This scene needs a browser that can draw 3D graphics.
+            The fight itself needs a browser that can draw 3D graphics.
           </p>
         )}
+      </div>
+      <div className="battle-stills">
+        <div>
+          <Still puppet="ksatria" />
+        </div>
+        <div className="battle-rival">
+          <Still puppet="cakil" />
+        </div>
       </div>
       {playing && (
         <BattleBoard

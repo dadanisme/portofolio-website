@@ -11,7 +11,13 @@ export interface Note {
   ring?: number;
 }
 
-interface Voice { src: AudioBufferSourceNode; amp: GainNode; at: number; end: number; keep: boolean }
+interface Voice {
+  src: AudioBufferSourceNode;
+  amp: GainNode;
+  at: number;
+  end: number;
+  keep: boolean;
+}
 
 function room(ctx: BaseAudioContext): AudioBuffer {
   const length = Math.floor(ctx.sampleRate * 1.6);
@@ -27,19 +33,34 @@ function room(ctx: BaseAudioContext): AudioBuffer {
   return impulse;
 }
 
-const filter = (ctx: BaseAudioContext, type: BiquadFilterType, f: number, gain = 0): BiquadFilterNode =>
+const filter = (
+  ctx: BaseAudioContext,
+  type: BiquadFilterType,
+  f: number,
+  gain = 0
+): BiquadFilterNode =>
   new BiquadFilterNode(ctx, { type, frequency: f, gain, Q: 0.7 });
 
 export function createMixer(ctx: BaseAudioContext, bank: Bank) {
   const input = new GainNode(ctx, { gain: 0.74 });
   const output = ctx.createGain();
-  const limiter = new DynamicsCompressorNode(ctx, { threshold: -9, knee: 3, ratio: 20, attack: 0.002, release: 0.3 });
+  const limiter = new DynamicsCompressorNode(ctx, {
+    threshold: -9,
+    knee: 3,
+    ratio: 20,
+    attack: 0.002,
+    release: 0.3,
+  });
   const low = filter(ctx, "highpass", 42);
   const high = filter(ctx, "highshelf", 5500, -6);
   const reverb = new ConvolverNode(ctx, { buffer: room(ctx) });
   const send = new GainNode(ctx, { gain: 0.3 });
   input.connect(low);
-  input.connect(send).connect(reverb).connect(filter(ctx, "highpass", 180)).connect(low);
+  input
+    .connect(send)
+    .connect(reverb)
+    .connect(filter(ctx, "highpass", 180))
+    .connect(low);
   low.connect(high).connect(limiter).connect(output).connect(ctx.destination);
 
   let voices: Voice[] = [];
@@ -54,20 +75,38 @@ export function createMixer(ctx: BaseAudioContext, bank: Bank) {
   return {
     output: output.gain,
     /** Returns how many voices are sounding at `at`. */
-    play(name: string, at: number, { gain, pan = 0, rate = 1, damper, ring = 0.09 }: Note): number {
+    play(
+      name: string,
+      at: number,
+      { gain, pan = 0, rate = 1, damper, ring = 0.09 }: Note
+    ): number {
       const buffer = bank.get(name);
       if (!buffer) return 0;
       voices = voices.filter((v) => v.end > at);
       if (voices.length >= MAX_VOICES) {
-        const oldest = voices.reduce((a, b) => ((b.keep ? Infinity : b.at) < (a.keep ? Infinity : a.at) ? b : a));
+        const oldest = voices.reduce((a, b) =>
+          (b.keep ? Infinity : b.at) < (a.keep ? Infinity : a.at) ? b : a
+        );
         silence(oldest, at, 0.02);
         voices = voices.filter((v) => v !== oldest);
       }
-      const src = new AudioBufferSourceNode(ctx, { buffer, playbackRate: rate });
+      const src = new AudioBufferSourceNode(ctx, {
+        buffer,
+        playbackRate: rate,
+      });
       const amp = new GainNode(ctx, { gain });
-      src.connect(amp).connect(new StereoPannerNode(ctx, { pan })).connect(input);
+      src
+        .connect(amp)
+        .connect(new StereoPannerNode(ctx, { pan }))
+        .connect(input);
       src.start(at);
-      const voice: Voice = { src, amp, at, end: at + buffer.duration / rate, keep: name === "gong" };
+      const voice: Voice = {
+        src,
+        amp,
+        at,
+        end: at + buffer.duration / rate,
+        keep: name === "gong",
+      };
       voices.push(voice);
       if (damper) {
         const previous = dampers.get(damper);

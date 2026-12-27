@@ -28,7 +28,10 @@ export const own: Work[] = [
       ["Built with", "SwiftUI, Core Audio, on-device speech models"],
     ],
     links: [
-      { label: "Source code", href: "https://github.com/dadanisme/OpenCaptions" },
+      {
+        label: "Source code",
+        href: "https://github.com/dadanisme/OpenCaptions",
+      },
     ],
     media: [],
   },
@@ -88,7 +91,10 @@ export const own: Work[] = [
       ["Built with", "React, Supabase, OpenRouter"],
     ],
     links: [
-      { label: "Open Brain Dump", href: "https://braindump.muhammadramdan.com" },
+      {
+        label: "Open Brain Dump",
+        href: "https://braindump.muhammadramdan.com",
+      },
       { label: "Source code", href: "https://github.com/dadanisme/braindump" },
     ],
     media: ["main", "note", "dark"],

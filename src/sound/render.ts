@@ -1,6 +1,12 @@
 import type { Noise, Recipe, Tone } from "./types";
 
-function envelope(ctx: OfflineAudioContext, amp: number, at: number, attack: number, decay: number): GainNode {
+function envelope(
+  ctx: OfflineAudioContext,
+  amp: number,
+  at: number,
+  attack: number,
+  decay: number
+): GainNode {
   const gain = ctx.createGain();
   gain.gain.setValueAtTime(0, 0);
   gain.gain.setValueAtTime(0, at);
@@ -10,7 +16,11 @@ function envelope(ctx: OfflineAudioContext, amp: number, at: number, attack: num
   return gain;
 }
 
-function addTone(ctx: OfflineAudioContext, [f, amp, decay, attack = 0.003, at = 0, from]: Tone, lfo?: GainNode): void {
+function addTone(
+  ctx: OfflineAudioContext,
+  [f, amp, decay, attack = 0.003, at = 0, from]: Tone,
+  lfo?: GainNode
+): void {
   if (f >= ctx.sampleRate * 0.45) return;
   const osc = ctx.createOscillator();
   osc.frequency.setValueAtTime(from ?? f, at);
@@ -21,7 +31,11 @@ function addTone(ctx: OfflineAudioContext, [f, amp, decay, attack = 0.003, at = 
   osc.stop(Math.min(ctx.length / ctx.sampleRate, at + attack + decay * 1.6));
 }
 
-function addNoise(ctx: OfflineAudioContext, source: AudioBuffer, [at, decay, amp, f, q, to, attack = 0.002]: Noise): void {
+function addNoise(
+  ctx: OfflineAudioContext,
+  source: AudioBuffer,
+  [at, decay, amp, f, q, to, attack = 0.002]: Noise
+): void {
   const src = ctx.createBufferSource();
   src.buffer = source;
   src.loop = true;
@@ -48,7 +62,14 @@ function finish(buffer: AudioBuffer, release: number): AudioBuffer {
   return buffer;
 }
 
-export async function render({ len, rate, tones, noise, vibrato, release = 0.05 }: Recipe): Promise<AudioBuffer> {
+export async function render({
+  len,
+  rate,
+  tones,
+  noise,
+  vibrato,
+  release = 0.05,
+}: Recipe): Promise<AudioBuffer> {
   const ctx = new OfflineAudioContext(1, Math.ceil(len * rate), rate);
   let depth: GainNode | undefined;
   if (vibrato) {

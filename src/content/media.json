@@ -4,10 +4,7 @@
       "kind": "phone",
       "w": 720,
       "h": 1411,
-      "widths": [
-        360,
-        720
-      ],
+      "widths": [360, 720],
       "alt": "Phone screen with a live transcript split by speaker, with some sentences highlighted.",
       "src": "/work/ogmo/main"
     },
@@ -15,10 +12,7 @@
       "kind": "phone",
       "w": 720,
       "h": 1411,
-      "widths": [
-        360,
-        720
-      ],
+      "widths": [360, 720],
       "alt": "Dark phone screen showing Spanish speech with its English translation under each line.",
       "src": "/work/ogmo/translate"
     },
@@ -26,10 +20,7 @@
       "kind": "phone",
       "w": 720,
       "h": 1411,
-      "widths": [
-        360,
-        720
-      ],
+      "widths": [360, 720],
       "alt": "Phone screen with a session summary listing an overview, key points and action items.",
       "src": "/work/ogmo/summary"
     },
@@ -37,10 +28,7 @@
       "kind": "phone",
       "w": 720,
       "h": 1411,
-      "widths": [
-        360,
-        720
-      ],
+      "widths": [360, 720],
       "alt": "Phone screen listing saved transcripts with a search field and coloured category filters.",
       "src": "/work/ogmo/library"
     },
@@ -48,11 +36,7 @@
       "kind": "desktop",
       "w": 1920,
       "h": 1200,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Store picture of floating live captions over a drawn video call on a laptop, under the headline Captions that float over any call.",
       "src": "/work/ogmo/mac-captions"
     },
@@ -60,11 +44,7 @@
       "kind": "desktop",
       "w": 1920,
       "h": 1200,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Store picture of a Mac window with Indonesian speech and English translation side by side, between two drawn people.",
       "src": "/work/ogmo/mac-translate"
     },
@@ -72,10 +52,7 @@
       "kind": "desktop",
       "w": 1280,
       "h": 798,
-      "widths": [
-        640,
-        1280
-      ],
+      "widths": [640, 1280],
       "alt": "Mac window with a live meeting transcript split by speaker, one question highlighted.",
       "src": "/work/ogmo/mac-live"
     }
@@ -85,10 +62,7 @@
       "kind": "phone",
       "w": 720,
       "h": 1552,
-      "widths": [
-        360,
-        720
-      ],
+      "widths": [360, 720],
       "alt": "Phone screen listing one month of expenses by day under a coloured spending bar.",
       "src": "/work/nouveau/main"
     },
@@ -96,10 +70,7 @@
       "kind": "phone",
       "w": 720,
       "h": 1552,
-      "widths": [
-        360,
-        720
-      ],
+      "widths": [360, 720],
       "alt": "Phone screen with monthly income, expense, balance and spending by category.",
       "src": "/work/nouveau/insights"
     },
@@ -107,10 +78,7 @@
       "kind": "phone",
       "w": 720,
       "h": 1552,
-      "widths": [
-        360,
-        720
-      ],
+      "widths": [360, 720],
       "alt": "Phone screen for adding an expense with amount, category, date and note.",
       "src": "/work/nouveau/add"
     },
@@ -118,10 +86,7 @@
       "kind": "phone",
       "w": 720,
       "h": 1552,
-      "widths": [
-        360,
-        720
-      ],
+      "widths": [360, 720],
       "alt": "Phone screen with shared workspace settings showing two sample members and an invite button.",
       "src": "/work/nouveau/workspace"
     },
@@ -129,10 +94,7 @@
       "kind": "phone",
       "w": 720,
       "h": 1552,
-      "widths": [
-        360,
-        720
-      ],
+      "widths": [360, 720],
       "alt": "Phone welcome screen with an orange app icon and a Get Started button.",
       "src": "/work/nouveau/welcome"
     }
@@ -142,11 +104,7 @@
       "kind": "detail",
       "w": 1920,
       "h": 1080,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Game scene where an ink sketch world turns into colour around three ornate shrines, with Indonesian caption text.",
       "src": "/work/titik-malam/main"
     },
@@ -154,11 +112,7 @@
       "kind": "detail",
       "w": 1920,
       "h": 1080,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Game scene with a large puppet figure raising both arms in a night sky while columns of stars fall.",
       "src": "/work/titik-malam/star-rain"
     },
@@ -166,11 +120,7 @@
       "kind": "detail",
       "w": 1920,
       "h": 1080,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Game scene with a small character on a lighthouse above layered blue clouds.",
       "src": "/work/titik-malam/lighthouse"
     },
@@ -178,11 +128,7 @@
       "kind": "detail",
       "w": 1920,
       "h": 1080,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Title screen of the game Titik Malam with its menu over dark blue batik hills.",
       "src": "/work/titik-malam/title"
     },
@@ -190,11 +136,7 @@
       "kind": "detail",
       "w": 1920,
       "h": 1080,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Game scene with a woman figure whose green scaled body coils around the small character.",
       "src": "/work/titik-malam/serpent"
     },
@@ -202,11 +144,7 @@
       "kind": "detail",
       "w": 1920,
       "h": 1080,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Game scene with an old puppet figure holding an umbrella that shelters the small character from rain.",
       "src": "/work/titik-malam/rain"
     },
@@ -214,11 +152,7 @@
       "kind": "poster",
       "w": 1920,
       "h": 1080,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "An ink sketch world where three ornate shrines turn to colour one after another.",
       "src": "/work/titik-malam/poster-colour"
     },
@@ -226,14 +160,10 @@
       "kind": "clip",
       "w": 1280,
       "h": 720,
-      "widths": [
-        1280
-      ],
+      "widths": [1280],
       "alt": "An ink sketch world where three ornate shrines turn to colour one after another.",
       "src": "/work/titik-malam/clip-colour",
-      "files": [
-        "/work/titik-malam/clip-colour.mp4"
-      ],
+      "files": ["/work/titik-malam/clip-colour.mp4"],
       "poster": "poster-colour",
       "audio": false
     },
@@ -241,11 +171,7 @@
       "kind": "poster",
       "w": 1920,
       "h": 1080,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Title screen of the game Titik Malam with drifting stars over blue hills.",
       "src": "/work/titik-malam/poster-title"
     },
@@ -253,14 +179,10 @@
       "kind": "clip",
       "w": 1280,
       "h": 720,
-      "widths": [
-        1280
-      ],
+      "widths": [1280],
       "alt": "Title screen of the game Titik Malam with drifting stars over blue hills.",
       "src": "/work/titik-malam/clip-title",
-      "files": [
-        "/work/titik-malam/clip-title.mp4"
-      ],
+      "files": ["/work/titik-malam/clip-title.mp4"],
       "poster": "poster-title",
       "audio": false
     },
@@ -268,11 +190,7 @@
       "kind": "poster",
       "w": 1920,
       "h": 1080,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "A small character fights red creatures on a brown ledge under a starry blue sky.",
       "src": "/work/titik-malam/poster-meadow"
     },
@@ -280,14 +198,10 @@
       "kind": "clip",
       "w": 1280,
       "h": 720,
-      "widths": [
-        1280
-      ],
+      "widths": [1280],
       "alt": "A small character fights red creatures on a brown ledge under a starry blue sky.",
       "src": "/work/titik-malam/clip-meadow",
-      "files": [
-        "/work/titik-malam/clip-meadow.mp4"
-      ],
+      "files": ["/work/titik-malam/clip-meadow.mp4"],
       "poster": "poster-meadow",
       "audio": false
     },
@@ -295,11 +209,7 @@
       "kind": "poster",
       "w": 1920,
       "h": 1080,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "A small character jumps between green ledges and platforms in falling rain.",
       "src": "/work/titik-malam/poster-drizzle"
     },
@@ -307,14 +217,10 @@
       "kind": "clip",
       "w": 1280,
       "h": 720,
-      "widths": [
-        1280
-      ],
+      "widths": [1280],
       "alt": "A small character jumps between green ledges and platforms in falling rain.",
       "src": "/work/titik-malam/clip-drizzle",
-      "files": [
-        "/work/titik-malam/clip-drizzle.mp4"
-      ],
+      "files": ["/work/titik-malam/clip-drizzle.mp4"],
       "poster": "poster-drizzle",
       "audio": false
     },
@@ -322,11 +228,7 @@
       "kind": "poster",
       "w": 1920,
       "h": 1080,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "A small character hops across platforms beside a lighthouse above layered blue clouds.",
       "src": "/work/titik-malam/poster-clouds"
     },
@@ -334,14 +236,10 @@
       "kind": "clip",
       "w": 1280,
       "h": 720,
-      "widths": [
-        1280
-      ],
+      "widths": [1280],
       "alt": "A small character hops across platforms beside a lighthouse above layered blue clouds.",
       "src": "/work/titik-malam/clip-clouds",
-      "files": [
-        "/work/titik-malam/clip-clouds.mp4"
-      ],
+      "files": ["/work/titik-malam/clip-clouds.mp4"],
       "poster": "poster-clouds",
       "audio": false
     },
@@ -349,11 +247,7 @@
       "kind": "poster",
       "w": 1920,
       "h": 1080,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "A large puppet figure in a purple gown drops columns of stars while a small character jumps around it.",
       "src": "/work/titik-malam/poster-stars"
     },
@@ -361,14 +255,10 @@
       "kind": "clip",
       "w": 1280,
       "h": 720,
-      "widths": [
-        1280
-      ],
+      "widths": [1280],
       "alt": "A large puppet figure in a purple gown drops columns of stars while a small character jumps around it.",
       "src": "/work/titik-malam/clip-stars",
-      "files": [
-        "/work/titik-malam/clip-stars.mp4"
-      ],
+      "files": ["/work/titik-malam/clip-stars.mp4"],
       "poster": "poster-stars",
       "audio": false
     },
@@ -376,11 +266,7 @@
       "kind": "poster",
       "w": 1920,
       "h": 1080,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "A woman figure with a long green scaled body strikes at a small character.",
       "src": "/work/titik-malam/poster-coils"
     },
@@ -388,14 +274,10 @@
       "kind": "clip",
       "w": 1280,
       "h": 720,
-      "widths": [
-        1280
-      ],
+      "widths": [1280],
       "alt": "A woman figure with a long green scaled body strikes at a small character.",
       "src": "/work/titik-malam/clip-coils",
-      "files": [
-        "/work/titik-malam/clip-coils.mp4"
-      ],
+      "files": ["/work/titik-malam/clip-coils.mp4"],
       "poster": "poster-coils",
       "audio": false
     },
@@ -403,10 +285,7 @@
       "kind": "poster",
       "w": 1280,
       "h": 720,
-      "widths": [
-        640,
-        1280
-      ],
+      "widths": [640, 1280],
       "alt": "Game scene where ink sketch shrines turn into colour.",
       "src": "/work/titik-malam/poster-reel"
     },
@@ -414,14 +293,10 @@
       "kind": "clip",
       "w": 1280,
       "h": 720,
-      "widths": [
-        1280
-      ],
+      "widths": [1280],
       "alt": "Montage of game scenes: shrines gaining colour, falling stars, a coiling green figure, rain, clouds, a starry ledge and the title screen.",
       "src": "/work/titik-malam/reel",
-      "files": [
-        "/work/titik-malam/reel.mp4"
-      ],
+      "files": ["/work/titik-malam/reel.mp4"],
       "poster": "poster-reel",
       "audio": false
     },
@@ -429,14 +304,10 @@
       "kind": "clip",
       "w": 640,
       "h": 360,
-      "widths": [
-        640
-      ],
+      "widths": [640],
       "alt": "Montage of game scenes: shrines gaining colour, falling stars, a coiling green figure, rain, clouds, a starry ledge and the title screen.",
       "src": "/work/titik-malam/reel-phone",
-      "files": [
-        "/work/titik-malam/reel-phone.mp4"
-      ],
+      "files": ["/work/titik-malam/reel-phone.mp4"],
       "poster": "poster-reel",
       "audio": false
     }
@@ -446,11 +317,7 @@
       "kind": "desktop",
       "w": 1920,
       "h": 1080,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Block built castle square with a red carpet stair, stained glass windows and a patterned floor.",
       "src": "/work/kingdom/main"
     },
@@ -458,11 +325,7 @@
       "kind": "desktop",
       "w": 1920,
       "h": 1080,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Block built airship moored beside green roofed towers against a blue sky.",
       "src": "/work/kingdom/airship"
     },
@@ -470,11 +333,7 @@
       "kind": "desktop",
       "w": 1920,
       "h": 1080,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Block built night market with a lit ferris wheel, a carousel and a sign reading Pasar Malam.",
       "src": "/work/kingdom/night-market"
     },
@@ -482,11 +341,7 @@
       "kind": "desktop",
       "w": 1920,
       "h": 1080,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Block built volcano island with a dragon head, smoke and houses by the water.",
       "src": "/work/kingdom/volcano"
     },
@@ -494,11 +349,7 @@
       "kind": "desktop",
       "w": 1920,
       "h": 1080,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Giant block built tree holding planets, a sun and rainbow bridges above the castle roofs.",
       "src": "/work/kingdom/great-tree"
     },
@@ -506,11 +357,7 @@
       "kind": "desktop",
       "w": 1920,
       "h": 1080,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Block built island prison with watchtowers and a large sign reading Karang Bui.",
       "src": "/work/kingdom/island-prison"
     }
@@ -520,11 +367,7 @@
       "kind": "desktop",
       "w": 1920,
       "h": 1200,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Home page of a refrigeration company with a large photo of an orange roll up door and a centred headline.",
       "src": "/work/acr-asia/main"
     },
@@ -532,11 +375,7 @@
       "kind": "detail",
       "w": 1920,
       "h": 1200,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Grid of eight product and service cards with photos.",
       "src": "/work/acr-asia/products"
     },
@@ -544,11 +383,7 @@
       "kind": "detail",
       "w": 1920,
       "h": 1200,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Project gallery with category filters and photos of installed cold rooms.",
       "src": "/work/acr-asia/projects"
     },
@@ -556,11 +391,7 @@
       "kind": "detail",
       "w": 1920,
       "h": 1200,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Section with a circular diagram and four company figures.",
       "src": "/work/acr-asia/why"
     },
@@ -568,10 +399,7 @@
       "kind": "phone",
       "w": 720,
       "h": 1558,
-      "widths": [
-        360,
-        720
-      ],
+      "widths": [360, 720],
       "alt": "Phone view of the home page with the headline over a warehouse photo.",
       "src": "/work/acr-asia/phone"
     }
@@ -581,11 +409,7 @@
       "kind": "desktop",
       "w": 1920,
       "h": 1200,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Home page of a bridal makeup certification body with a red headline, three figures and a photo of a bride with a blurred face.",
       "src": "/work/lsk/main"
     },
@@ -593,11 +417,7 @@
       "kind": "detail",
       "w": 1920,
       "h": 790,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Six cards listing the strengths of the certification body.",
       "src": "/work/lsk/features"
     },
@@ -605,10 +425,7 @@
       "kind": "phone",
       "w": 720,
       "h": 1558,
-      "widths": [
-        360,
-        720
-      ],
+      "widths": [360, 720],
       "alt": "Phone view of the home page with the headline, buttons and a photo of a bride with a blurred face.",
       "src": "/work/lsk/phone"
     },
@@ -616,11 +433,7 @@
       "kind": "poster",
       "w": 1920,
       "h": 1200,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Home page of the bridal makeup certification body, the face in the photo blurred.",
       "src": "/work/lsk/poster-loop"
     },
@@ -628,14 +441,10 @@
       "kind": "clip",
       "w": 960,
       "h": 600,
-      "widths": [
-        960
-      ],
+      "widths": [960],
       "alt": "The certification body home page scrolling down to six strength cards and back, with the face in the photo blurred.",
       "src": "/work/lsk/loop",
-      "files": [
-        "/work/lsk/loop.mp4"
-      ],
+      "files": ["/work/lsk/loop.mp4"],
       "poster": "poster-loop",
       "audio": false
     }
@@ -645,11 +454,7 @@
       "kind": "desktop",
       "w": 1920,
       "h": 1200,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Home page of a food industry training institute with a headline over a laboratory photo.",
       "src": "/work/agavi/main"
     },
@@ -657,11 +462,7 @@
       "kind": "detail",
       "w": 1920,
       "h": 1200,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Four illustrated cards explaining why to join the institute.",
       "src": "/work/agavi/reasons"
     },
@@ -669,11 +470,7 @@
       "kind": "detail",
       "w": 1920,
       "h": 1200,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Course cards with cover images, prices and a button.",
       "src": "/work/agavi/courses"
     },
@@ -681,10 +478,7 @@
       "kind": "phone",
       "w": 720,
       "h": 1558,
-      "widths": [
-        360,
-        720
-      ],
+      "widths": [360, 720],
       "alt": "Phone view of the training home page with a yellow headline over a laboratory photo.",
       "src": "/work/agavi/phone"
     }
@@ -694,11 +488,7 @@
       "kind": "desktop",
       "w": 1920,
       "h": 1200,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Florist home page with a headline, a WhatsApp order button and a standing flower arrangement.",
       "src": "/work/desti-florist/main"
     },
@@ -706,11 +496,7 @@
       "kind": "detail",
       "w": 1920,
       "h": 850,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Three product cards for a flower board, a standing arrangement and a bouquet, with names on the board blurred.",
       "src": "/work/desti-florist/products"
     },
@@ -718,10 +504,7 @@
       "kind": "phone",
       "w": 720,
       "h": 1558,
-      "widths": [
-        360,
-        720
-      ],
+      "widths": [360, 720],
       "alt": "Phone view of the florist home page with the order button and a standing flower arrangement.",
       "src": "/work/desti-florist/phone"
     }
@@ -731,11 +514,7 @@
       "kind": "desktop",
       "w": 1920,
       "h": 1200,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Alumni association home page with a headline on black and two graduates with blurred faces.",
       "src": "/work/teuas/main"
     },
@@ -743,11 +522,7 @@
       "kind": "detail",
       "w": 1920,
       "h": 1200,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Five cards describing the main features of the alumni site.",
       "src": "/work/teuas/focus"
     },
@@ -755,11 +530,7 @@
       "kind": "detail",
       "w": 1920,
       "h": 1200,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Three news cards with cover images and short summaries.",
       "src": "/work/teuas/news"
     },
@@ -767,10 +538,7 @@
       "kind": "phone",
       "w": 720,
       "h": 1558,
-      "widths": [
-        360,
-        720
-      ],
+      "widths": [360, 720],
       "alt": "Phone view of the alumni home page with a headline on black and two buttons.",
       "src": "/work/teuas/phone"
     }
@@ -780,11 +548,7 @@
       "kind": "desktop",
       "w": 1920,
       "h": 1140,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Creative agency home page with a large navy and pink headline above a strip of work samples.",
       "src": "/work/motion/main"
     },
@@ -792,11 +556,7 @@
       "kind": "detail",
       "w": 1920,
       "h": 1200,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Customer story panel with figures and a collage of brand designs.",
       "src": "/work/motion/stories"
     },
@@ -804,11 +564,7 @@
       "kind": "detail",
       "w": 1920,
       "h": 1200,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Tabbed section showing a product video preview and a list of video types.",
       "src": "/work/motion/teams"
     },
@@ -816,10 +572,7 @@
       "kind": "phone",
       "w": 720,
       "h": 1558,
-      "widths": [
-        360,
-        720
-      ],
+      "widths": [360, 720],
       "alt": "Phone view of the agency home page with the headline and booking button.",
       "src": "/work/motion/phone"
     }
@@ -829,11 +582,7 @@
       "kind": "desktop",
       "w": 1920,
       "h": 1200,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Task board with To Do, In Progress and Done columns of sample gardening cards and a sidebar of projects and docs.",
       "src": "/work/fira/main"
     },
@@ -841,11 +590,7 @@
       "kind": "detail",
       "w": 1920,
       "h": 1200,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Open task card with description, checklist, comments and fields for status, priority and due date.",
       "src": "/work/fira/card"
     },
@@ -853,11 +598,7 @@
       "kind": "detail",
       "w": 1920,
       "h": 1200,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Document page with headings, a table, a checklist and a quote.",
       "src": "/work/fira/doc"
     },
@@ -865,11 +606,7 @@
       "kind": "detail",
       "w": 1920,
       "h": 1200,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "The same task board in the dark theme.",
       "src": "/work/fira/dark"
     },
@@ -877,10 +614,7 @@
       "kind": "phone",
       "w": 720,
       "h": 1558,
-      "widths": [
-        360,
-        720
-      ],
+      "widths": [360, 720],
       "alt": "Phone view of the task board with search, filters and the To Do column.",
       "src": "/work/fira/phone"
     }
@@ -890,11 +624,7 @@
       "kind": "desktop",
       "w": 1920,
       "h": 1200,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Three columns of sample notes sorted into ideas, action items and key points.",
       "src": "/work/braindump/main"
     },
@@ -902,11 +632,7 @@
       "kind": "detail",
       "w": 1920,
       "h": 1200,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "A dialog showing the original raw note behind one idea.",
       "src": "/work/braindump/note"
     },
@@ -914,11 +640,7 @@
       "kind": "detail",
       "w": 1920,
       "h": 1200,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "The three note columns in the dark theme.",
       "src": "/work/braindump/dark"
     }
@@ -928,11 +650,7 @@
       "kind": "desktop",
       "w": 1920,
       "h": 1200,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Sign in page with email and password fields and a Google button.",
       "src": "/work/clarity/main"
     },
@@ -940,10 +658,7 @@
       "kind": "phone",
       "w": 720,
       "h": 1558,
-      "widths": [
-        360,
-        720
-      ],
+      "widths": [360, 720],
       "alt": "Phone view of the sign in page.",
       "src": "/work/clarity/phone"
     }
@@ -953,11 +668,7 @@
       "kind": "desktop",
       "w": 1920,
       "h": 1200,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Cover of a digital wedding invitation with gold ornaments and date over a blurred photo, names replaced with placeholders.",
       "src": "/work/wedding/main"
     },
@@ -965,10 +676,7 @@
       "kind": "phone",
       "w": 720,
       "h": 1558,
-      "widths": [
-        360,
-        720
-      ],
+      "widths": [360, 720],
       "alt": "Phone cover of the invitation with a monogram, date and open button over a blurred photo, names replaced with placeholders.",
       "src": "/work/wedding/phone"
     },
@@ -976,11 +684,7 @@
       "kind": "detail",
       "w": 1920,
       "h": 1200,
-      "widths": [
-        640,
-        1280,
-        1920
-      ],
+      "widths": [640, 1280, 1920],
       "alt": "Cream section with a Quran verse, gold branch ornaments and a wave edge above a blurred photo.",
       "src": "/work/wedding/verse"
     },
@@ -988,10 +692,7 @@
       "kind": "phone",
       "w": 720,
       "h": 1558,
-      "widths": [
-        360,
-        720
-      ],
+      "widths": [360, 720],
       "alt": "Phone view of the verse section above a blurred photo.",
       "src": "/work/wedding/phone-verse"
     }
@@ -1001,9 +702,7 @@
       "kind": "detail",
       "w": 640,
       "h": 640,
-      "widths": [
-        640
-      ],
+      "widths": [640],
       "alt": "Open Captions logo made of two interlocking letters with a dot.",
       "src": "/work/open-captions/main"
     }

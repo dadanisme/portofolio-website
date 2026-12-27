@@ -80,7 +80,10 @@ export class Knight {
 
   private aim(at: Point, { dt }: Frame, size: number) {
     const ease = 1 - Math.exp(-26 * dt);
-    this.hand = [lerp(this.hand[0], at[0], ease), lerp(this.hand[1], at[1], ease)];
+    this.hand = [
+      lerp(this.hand[0], at[0], ease),
+      lerp(this.hand[1], at[1], ease),
+    ];
     reach(this.puppet, "F", this.hand[0], this.hand[1], 1);
     const tip = this.puppet.point("keris", 0, this.blade);
     const moved = Math.hypot(tip[0] - this.last[0], tip[1] - this.last[1]);

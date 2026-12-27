@@ -113,10 +113,6 @@
 .made :focus-visible {
   outline-color: var(--color-gold);
 }
-[data-stage="off"] .made {
-  padding-top: 3rem;
-  background: var(--color-house);
-}
 
 @media (min-width: 900px) and (min-height: 600px) {
   .work-front {

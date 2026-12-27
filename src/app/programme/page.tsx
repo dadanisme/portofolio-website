@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Still } from "@/components/media/still";
 import { PostList } from "@/components/programme/post-list";
 import { PrintButton } from "@/components/programme/print-button";
 import { education, skills } from "@/content/career";
@@ -76,8 +77,9 @@ export default function ProgrammePage() {
           className="programme-tree mark"
           data-part="figure"
           data-puppet="kayon"
-          aria-hidden="true"
-        />
+        >
+          <Still puppet="kayon" />
+        </div>
       </aside>
     </article>
   );

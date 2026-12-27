@@ -43,7 +43,7 @@ export class Foe {
     const { kind, puppet } = this;
     const { size } = arena;
     this.clock += dt;
-    if (this.state === "gone") return this.rise(arena), false;
+    if (this.state === "gone") return (this.rise(arena), false);
     const gap = this.x - knight.x;
     const close = size * (kind.flies ? 0.24 : 0.5 + (this.bulk - 1) * 0.3);
     let lands = false;

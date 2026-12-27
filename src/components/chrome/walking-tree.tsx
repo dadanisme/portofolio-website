@@ -28,7 +28,12 @@ export function WalkingTree() {
   }, []);
 
   return (
-    <svg ref={tree} className="debog-tree" viewBox="0 0 20 36" aria-hidden="true">
+    <svg
+      ref={tree}
+      className="debog-tree"
+      viewBox="0 0 20 36"
+      aria-hidden="true"
+    >
       <path d="M10 1C12 8 19 14 19 22c0 5-3 6-3 9l1 4H3l1-4c0-3-3-4-3-9C1 14 8 8 10 1Z" />
     </svg>
   );

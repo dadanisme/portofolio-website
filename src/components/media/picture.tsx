@@ -16,7 +16,7 @@ export function Picture({ slug, name, sizes, eager, alt }: PictureProps) {
   return (
     <picture>
       <source type="image/avif" srcSet={srcSet(item, "avif")} sizes={sizes} />
-      {/* eslint-disable-next-line @next/next/no-img-element -- sizes are pre-rendered */}
+      { }
       <img
         src={`${item.src}-${largest}.webp`}
         srcSet={srcSet(item, "webp")}

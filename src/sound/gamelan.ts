@@ -2,7 +2,7 @@ import { loadBank } from "./bank";
 import { createConductor } from "./conductor";
 import { STRIKE_GAIN } from "./effects";
 import { createMixer, type Mixer } from "./mixer";
-import type { Act, Gamelan, Strike } from "./types";
+import type { Act, Gamelan } from "./types";
 
 export type { Gamelan, Strike } from "./types";
 
@@ -97,13 +97,18 @@ export function createGamelan(): Gamelan {
     strike(kind, { gain = 1, pan = 0, pitch = 1 } = {}) {
       if (!running || !engine) return;
       const rate = pitch * (0.985 + Math.random() * 0.03);
-      engine.mixer.play(kind, engine.ctx.currentTime + 0.005, { gain: gain * STRIKE_GAIN[kind], pan, rate });
+      engine.mixer.play(kind, engine.ctx.currentTime + 0.005, {
+        gain: gain * STRIKE_GAIN[kind],
+        pan,
+        rate,
+      });
     },
     dispose() {
       running = false;
       halt();
       clearTimeout(sleep);
-      if (typeof document !== "undefined") document.removeEventListener("visibilitychange", onVisibility);
+      if (typeof document !== "undefined")
+        document.removeEventListener("visibilitychange", onVisibility);
       void engine?.ctx.close();
       engine = undefined;
     },

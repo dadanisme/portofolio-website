@@ -1,6 +1,13 @@
 export type Strike =
-  | "keprak" | "cempala" | "gong" | "coin" | "hit"
-  | "parry" | "whoosh" | "wax" | "page";
+  | "keprak"
+  | "cempala"
+  | "gong"
+  | "coin"
+  | "hit"
+  | "parry"
+  | "whoosh"
+  | "wax"
+  | "page";
 
 export type Act = 0 | 1 | 2 | 3;
 
@@ -9,7 +16,10 @@ export interface Gamelan {
   stop(): void;
   setAct(act: Act): void;
   setIntensity(value: number): void;
-  strike(kind: Strike, options?: { gain?: number; pan?: number; pitch?: number }): void;
+  strike(
+    kind: Strike,
+    options?: { gain?: number; pan?: number; pitch?: number }
+  ): void;
   readonly running: boolean;
   dispose(): void;
 }

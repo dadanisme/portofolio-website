@@ -27,7 +27,10 @@ export function create(root: HTMLElement): Scene {
   function drop({ frame, sound }: SceneContext, show: number, size: number) {
     const { still, dt, unit } = frame;
     if (!still && show > 0.9) clock += dt;
-    const [sx, sy] = boar.point("body", ...(boar.entry.j.slot as [number, number]));
+    const [sx, sy] = boar.point(
+      "body",
+      ...(boar.entry.j.slot as [number, number])
+    );
     goods.forEach((item, i) => {
       const cycle = PERIOD * GOODS.length;
       const p = still ? 0.2 + i * 0.13 : ((clock + i * PERIOD) % cycle) / cycle;

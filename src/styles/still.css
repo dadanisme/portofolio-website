@@ -1,0 +1,68 @@
+/* Flat pictures of the figures. The stage replaces them once it draws. */
+.still {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+[data-stage="off"] .still,
+.overture .still {
+  display: block;
+}
+.overture .still {
+  transition: opacity 500ms ease 250ms;
+}
+[data-stage="on"] .overture .still {
+  opacity: 0;
+}
+[data-stage="off"] :is(.mark-family, .battle-rival) .still {
+  scale: -1 1;
+}
+.battle-stills {
+  display: none;
+}
+
+[data-stage="off"] {
+  & .battle-stills {
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    gap: 3vw;
+    height: 48svh;
+    margin-top: 2rem;
+  }
+  & .battle-stills > div {
+    height: 100%;
+    flex: 0 1 24rem;
+  }
+  & .battle-rival {
+    height: 80%;
+  }
+  & .behind {
+    display: grid;
+    gap: 1.5rem;
+    padding: 58svh var(--gutter) 4rem;
+    background: var(--color-house) url("/stills/behind.webp") 78% 0 / auto 86svh
+      no-repeat;
+  }
+  & .behind > * {
+    min-height: 0;
+    margin: 0;
+  }
+  & .behind-front {
+    display: none;
+  }
+  & .made {
+    padding-top: 3rem;
+    background: var(--color-house);
+  }
+}
+@media (min-width: 900px) {
+  [data-stage="off"] .behind {
+    padding-top: 3rem;
+    background-size: auto 100svh;
+    background-position: 100% 0;
+    min-height: 100svh;
+  }
+}

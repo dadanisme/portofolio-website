@@ -1,4 +1,5 @@
 import { Picture } from "@/components/media/picture";
+import { Still } from "@/components/media/still";
 import { Sides } from "@/components/stage/sides";
 import { workBySlug } from "@/content/work";
 
@@ -46,7 +47,9 @@ export function Ogmo() {
           </Sides>
         </div>
         <div className="act-set">
-          <div className="mark mark-teacher" data-part="teacher" />
+          <div className="mark mark-teacher" data-part="teacher">
+            <Still puppet="guru" />
+          </div>
           <figure className="screen screen-phone">
             <Picture
               slug="ogmo"
@@ -65,7 +68,9 @@ export function Ogmo() {
                 ))}
               </ol>
             </figure>
-            <div className="mark mark-student" data-part="student" />
+            <div className="mark mark-student" data-part="student">
+              <Still puppet="siswa" />
+            </div>
           </div>
         </div>
       </div>

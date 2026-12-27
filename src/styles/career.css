@@ -47,11 +47,7 @@
   background:
     var(--hole) left 0.9rem center / 0.92rem 0.92rem no-repeat,
     var(--hole) right 0.9rem center / 0.92rem 0.92rem no-repeat,
-    repeating-linear-gradient(
-      0deg,
-      #ecd3a0 0 5px,
-      #e8cd97 5px 6px
-    );
+    repeating-linear-gradient(0deg, #ecd3a0 0 5px, #e8cd97 5px 6px);
   color: var(--color-ink);
 }
 .lontar h3 {

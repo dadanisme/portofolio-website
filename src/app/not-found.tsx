@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Still } from "@/components/media/still";
 
 export const metadata: Metadata = {
   title: "Not in the troupe",
@@ -28,8 +29,9 @@ export default function NotFound() {
         className="lost-figure mark"
         data-part="figure"
         data-puppet="gembrot"
-        aria-hidden="true"
-      />
+      >
+        <Still puppet="gembrot" />
+      </div>
     </section>
   );
 }

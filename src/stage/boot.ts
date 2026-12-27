@@ -12,7 +12,10 @@ export function boot(canvas: HTMLCanvasElement): Stage | null {
   try {
     return new Stage(canvas, gl);
   } catch (error) {
-    console.warn("The stage could not be built, showing the still page.", error);
+    console.warn(
+      "The stage could not be built, showing the still page.",
+      error
+    );
     return null;
   }
 }

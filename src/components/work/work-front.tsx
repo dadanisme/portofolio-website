@@ -1,3 +1,4 @@
+import { Still } from "@/components/media/still";
 import type { Work } from "@/content/work";
 
 /** What people see: the character, the name and the story in front. */
@@ -11,12 +12,9 @@ export function WorkFront({ work }: { work: Work }) {
           {kind}. {years}.
         </p>
       </div>
-      <div
-        className="work-figure mark"
-        data-part="figure"
-        data-puppet={puppet}
-        aria-hidden="true"
-      />
+      <div className="work-figure mark" data-part="figure" data-puppet={puppet}>
+        <Still puppet={puppet} />
+      </div>
       <div className="work-words" data-read>
         {front.map((text) => (
           <p key={text}>{text}</p>

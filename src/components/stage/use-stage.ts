@@ -10,4 +10,5 @@ const subscribe = (changed: () => void) => {
 const read = () => document.documentElement.dataset.stage === "on";
 
 /** True once the theatre is drawing. False on the server and without WebGL. */
-export const useStage = () => useSyncExternalStore(subscribe, read, () => false);
+export const useStage = () =>
+  useSyncExternalStore(subscribe, read, () => false);

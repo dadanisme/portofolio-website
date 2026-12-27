@@ -45,7 +45,7 @@
   gap: 0 1rem;
   margin: 1rem -0.6rem;
 }
-.troupe button {
+.troupe-role {
   display: flex;
   gap: 0.7rem;
   align-items: baseline;
@@ -55,7 +55,7 @@
   text-align: left;
   line-height: 1.25;
 }
-.troupe button b {
+.troupe-role b {
   min-width: 1.4em;
   font-size: 1.35rem;
   font-weight: 700;
@@ -68,17 +68,17 @@
   font-size: 0.95rem;
   color: #dcc49a;
 }
-.troupe button:hover {
+button.troupe-role:hover {
   background: #3a1a0d;
 }
-.troupe button:active {
+button.troupe-role:active {
   background: #52240f;
 }
-.troupe button[aria-pressed="true"] {
+.troupe-role[aria-pressed="true"] {
   background: var(--color-gold);
   color: var(--color-ink);
 }
-.troupe button[aria-pressed="true"] :is(b, small) {
+.troupe-role[aria-pressed="true"] :is(b, small) {
   color: var(--color-ink);
 }
 .troupe :focus-visible,
@@ -87,18 +87,6 @@
 }
 .troupe-count {
   font-size: 1rem;
-}
-
-[data-stage="off"] .behind {
-  padding-block: 4rem;
-  background: var(--color-house);
-}
-[data-stage="off"] .behind > * {
-  min-height: 0;
-  margin-block: 0;
-}
-[data-stage="off"] .behind-front {
-  display: none;
 }
 
 @media (max-width: 759px) {
@@ -110,11 +98,11 @@
     gap: 0 0.25rem;
     margin-inline: -0.75rem;
   }
-  .troupe button {
+  .troupe-role {
     gap: 0.45rem;
     padding-inline: 0.35rem;
   }
-  .troupe button b {
+  .troupe-role b {
     font-size: 1.2rem;
   }
 }
